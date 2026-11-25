@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 1 pilot: E6, E7, E8 reduced grids, 1 run each (~1.5 h). Restores the CPU governor at the end.
+# Phase 1 pilot: E6, E7, E8 reduced grids, 1 run each (~30 min). Restores the CPU governor at the end.
 #   sudo bash scripts/run_pilot.sh
 source "$(dirname "$0")/_run_common.sh"
 orch experiments.e6_concurrency.e6_run --pilot
