@@ -30,7 +30,7 @@ def grid(pilot):
                 anchor = scheme == "ML-DSA-65" and ch == "per-client" and c in (1, 4, 16, 64)
                 pts.append({"name": f"closed_{scheme}_C{c}_{ch}", "kind": "closed", "scheme": scheme, "C": c,
                             "channel": ch, "anchor": anchor})
-    rates = (1000, 3000, 5000) if pilot else (1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000)
+    rates = (1000, 2500, 4000) if pilot else tuple(range(500, 5001, 500))
     for r in rates:
         pts.append({"name": f"open_ML-DSA-65_R{r}", "kind": "open", "scheme": "ML-DSA-65", "rate": r, "anchor": False})
     return pts

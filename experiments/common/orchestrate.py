@@ -178,6 +178,11 @@ def run_point(outdir, name, variant, mode, lg_args, tokenset, ns_srv=None, ns_cl
     row["dafb_client_stats"] = agg or None
     row["out_of_tokens"] = sum(w.get("clients_out_of_tokens", 0) for w in summ["workers"])
     if mode == "open":
+        # achieved throughput = calls that *complete* inside the window (scheduled time + latency)
+        done = arr["start"] + arr["lat"]
+        ok = (arr["code"] == 0) & (done >= 0) & (done < int(timed[1] * 1e9))
+        row["rps_scheduled_in_window"] = row["rps"]
+        row["rps"] = float(ok.sum()) / timed[1]
         row["offered_rps"] = sum(w.get("offered_rate", 0) for w in summ["workers"])
         row["dispatch_late"] = sum(w.get("dispatch_late_gt_1ms", 0) for w in summ["workers"])
     if mode == "cold":
