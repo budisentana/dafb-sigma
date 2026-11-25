@@ -71,3 +71,5 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
   the user via `setpriv` (`experiments/common/orchestrate.py:prefix`).
 - Core pinning: server CPUs 4-5, load generators 0-3, orchestrator 6-7 (SMT pairs 0-1, 2-3, 4-5, 6-7).
 - RAM is tight (~2.3 GiB free observed).
+- Git history: commit 719ee1c accidentally contained the aborted pilot-2 data (removed in aff7380). Before the
+  repo goes public, ask the user whether to purge it from history (needs a force push).
