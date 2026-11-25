@@ -1,0 +1,73 @@
+# Handover — dafb-sigma (as of 2026-11-26 06:45 WITA)
+
+For the next Claude Code session. Read this, then `CLAUDE.md` (rules) and `DESIGN.md` (design + decisions).
+The original brief (phases 0–3) was pasted by the user in the first session; its content is reflected in DESIGN.md.
+
+## Where we are
+
+- **Phase 0: done.** Repo `~/projects/dafb-sigma`, private GitHub `budisentana/dafb-sigma` (gh authenticated).
+  DAFB vendored unchanged from `dafb-grpc-interceptor @ b7a0e6b` into `vendor/` (no package available).
+  New venv `./venv`, versions in `requirements.lock`.
+- **Phase 1: harness built and pushed; pilot NOT completed.** Two pilot attempts aborted (see "Blocker").
+  Their partial data is in `results/_aborted/` (git-ignored); do not use it.
+- Phases 2–3 not started.
+
+## Blocker: the machine overheats (hardware)
+
+- Idle ≈ 60 °C; under a 6-CPU load the package hits **99–100 °C within 5 s**; thermald then caps
+  `intel_pstate/max_perf_pct` at 30–90 % and toggles turbo back on (`no_turbo` 1 → 0). That is what aborted
+  both pilots (the per-point CPU check caught it). Hardware throttle counters confirmed thousands of events.
+- `power-profiles-daemon` was a second, smaller cause (it re-enables turbo); run scripts now stop it.
+- User was advised to shut down and have a technician check the CPU cooler (fan, dust, seating, paste).
+- **Before any new pilot:** `sudo bash scripts/heat_test.sh 3300000` must print `OK`.
+  If cooling can't be fixed: `sudo bash scripts/heat_test.sh` (tests 2.0/2.6/3.3 GHz). A lower fixed
+  frequency is an acceptable fallback, but it needs a `cpu_fix.sh` option that sets scaling_min=max=<kHz>
+  (not written yet), a check in `util.check_cpu_fixed`, and a note in DESIGN.md / the paper (absolute
+  numbers then differ from JISA's 3.3 GHz runs; anchors are re-run here, so comparisons stay valid).
+- Caution passed to the user: the JISA runs (23–24 Nov) didn't record temperature/throttling, so it is
+  unknown whether they were affected. Do not touch that repo.
+
+## Next steps once the machine is fixed
+
+1. User runs `sudo bash scripts/heat_test.sh 3300000` → expect OK.
+2. User runs (in a real terminal; `!` has no tty for sudo):
+   `cd ~/projects/dafb-sigma && sudo systemd-inhibit --what=sleep:idle --why="dafb pilot" bash scripts/run_pilot.sh`
+   (~30 min + cool-downs). Log: `results/run_*_run_pilot.log`. Ask them not to use remote desktop during runs
+   (gnome-shell took ~50 % CPU over RDP).
+3. Analyse the pilot and report to the user (then STOP — the user approves each phase):
+   - plausibility; NoMit worse than cache/DAFB; E7 lo N100 anchor in line with JISA E3/E5 (ML-DSA-65
+     loopback ≈ 330–360 µs, N100 ≈ 790 µs NoMit / ≈ 250 µs DAFB at C = 1 — JISA numbers, for sanity only);
+   - shared-channel client saturation (`cli_cpu_max_proc_util` near 1.0 at C = 128 means client-bound);
+   - open-loop knee (NoMit saturated < 3000 RPS in the aborted pilot, cache/DAFB 3000–5000);
+   - E7/E8 netns paths have NEVER run (no root so far) — expect first-run bugs there;
+   - final runtime estimate for Phase 2 (DESIGN.md §6 says ≈ 22 h; add cool-down time).
+4. Phase 2 run scripts (`scripts/run_e6.sh`, `run_e7.sh`, `run_e8.sh`) are not written yet; model them on
+   `run_pilot.sh` (source `_run_common.sh`). E8 order: feasibility → morris → (choose LHS factors from Morris,
+   confirm with user) → lhs → real. Commit results after each experiment.
+
+## Decisions already made with the user (don't re-ask)
+
+- Separate paper (not added to JISA). E8 is the core; E6/E7 extend JISA only along new axes; JISA's
+  overlapping cells are re-run as **anchors** (replication, cited), never claimed as new. See DESIGN.md §0.
+- Best fair baseline = verified-token cache (`token_cache`). Variants: nomit, cache, dafb (+ dafb_reconnect
+  for E7 cold calls).
+- Open-loop SLO: p99 ≤ 10 ms and achieved ≥ 99 % of offered.
+- Harness decisions in DESIGN.md §7 (shared channel = 1 process; local subchannel pools; Ed25519-padded
+  synthetic tokens; token minter for calls-per-token; bandwidth added as an E8 factor; metadata limit moved
+  to a feasibility check; mean latency is the primary E8 response).
+
+## Findings so far (pilot-grade, not results)
+
+- grpcio 1.84.1 default metadata limits: tokens ≥ 16 KB fail (RESOURCE_EXHAUSTED) for **all** variants
+  incl. DAFB (register carries the full token); ~8 KB fails sporadically. 128 KiB limit → all fine.
+- Token sizes match JISA exactly (claim set copied): ML-DSA-44/65/87 = 3,545 / 4,730 / 6,488 chars;
+  SLH-DSA-128s ≈ 10.8 KB, -128f ≈ 23 KB, hybrid ML-DSA-65+Ed25519 ≈ 4.8 KB.
+
+## Practical notes
+
+- Never run sudo; give the user the exact command. Unprivileged netns is blocked by AppArmor.
+- liboqs prints a banner on stdout; parsers take the last line / skip to `READY`.
+- Run harness code with `PYTHONPATH=.:vendor`. Root orchestrators never import grpc/oqs; workloads run as
+  the user via `setpriv` (`experiments/common/orchestrate.py:prefix`).
+- Core pinning: server CPUs 4-5, load generators 0-3, orchestrator 6-7 (SMT pairs 0-1, 2-3, 4-5, 6-7).
+- RAM is tight (~2.3 GiB free observed).
