@@ -1,6 +1,6 @@
 # DESIGN — E6–E8 (Sigma paper: DAFB operating envelope)
 
-Status: **Phase 0 draft, awaiting approval.** Nothing has been run.
+Status: **Phase 1 (harness + pilot).** Framing agreed 2026-11-26 (see §0). Pilot not yet run.
 DAFB source: dafb-grpc-interceptor @ b7a0e6b (vendored unchanged).
 
 ## 0. Overlap with the JISA paper (read this first)
@@ -16,7 +16,10 @@ The JISA paper's **E4 and E5** (repo folders `e6_network/`, `e7_load/`) already 
 
 Rule applied below: an overlapping cell is either **cut**, or kept as an **anchor** that is re-run here, reported as a replication, and *not* claimed as a new result.
 Two method changes make the new cells genuinely different: (1) a real 1500-byte MTU via veth + network namespaces (JISA used `lo`, whose MTU is 64 KiB, so cold-call/initial-congestion-window effects could not appear); (2) open-loop load and shared-channel multiplexing, neither of which JISA has.
-**Decision needed from you:** whether this differentiation is enough for a separate journal paper, or whether you want to re-scope further. Overlapping too closely with JISA risks a "salami publication" objection.
+**Decision (2026-11-26): separate paper, framed as follows.**
+- E8 (sensitivity, break-even surface, feasibility under gRPC metadata limits) is the core contribution.
+- E6/E7 extend JISA only along new axes (shared-channel multiplexing, open loop, C = 2/8/32/128, ML-DSA-44/87 under load; real MTU, cold calls, full RTT × loss × bandwidth grid, C = 16 over WAN).
+- JISA cells are re-run as anchors, reported as replication, and JISA is cited (and disclosed in the cover letter to Sigma).
 
 ## 1. Facts from the inventory
 
@@ -88,8 +91,20 @@ Morris 80 × 75 s ≈ 1.7 h; LHS 60 × 5 × 75 s ≈ 6.3 h → **≈ 8 h.**
 
 Under 48 h, so **no cuts are required.** Optional cuts if needed, in order: (a) E7 cold samples 30 → 20 (−1 h); (b) E6 44/87 only in per-channel mode (−1.5 h); (c) E8 LHS 60 → 40 points (−2 h). Optional **additions** that would strengthen novelty: E6 TLS for the shared-channel sweep (+3 h); a 2-replica server behind a client-side round-robin load balancer, to measure DAFB re-registration cost (+2 h). JISA lists the multi-replica case as a limitation.
 
-## 7. Open items before Phase 1
+## 7. Harness decisions made in Phase 1 (changes vs the draft above)
 
-1. Approve or re-scope the overlap handling (§0).
-2. GitHub repo: install `gh` (`sudo apt install gh`, then `gh auth login`) or create `budisentana/dafb-sigma` (private) in the web UI and I'll add the remote.
+1. **Shared-channel mode = one load-generator process with one channel** (true HTTP/2 multiplexing). The per-client mode uses 4 processes. The pilot checks whether the single process becomes the bottleneck at high C (`cli_cpu_max_proc_util`).
+2. **Every channel uses a local subchannel pool**, so channels never share a TCP connection by accident (verified: 16 connections at C = 16 per-client, 1 shared).
+3. **Open loop:** 4 processes, one shared channel each, 64-thread pool each; latency is measured from the scheduled send time, so coordinated omission is avoided. SLO p99 ≤ 10 ms and achieved ≥ 99 % of offered.
+4. **Synthetic tokens (E8) are Ed25519-signed with a `pad` claim**, so verification cost is constant and only size varies; ±1 byte (base64 granularity). Real-token points (ML-DSA, hybrid, SLH-DSA) validate the model separately. Claim set is byte-identical in layout to JISA (200 B), so ML-DSA-44/65/87 token lengths match JISA (3,545 / 4,730 / 6,488).
+5. **Calls per token:** clients mint a fresh token (outside the timed call) every `calls_per_token` calls; pools of pre-signed tokens would need GBs for 64 KB tokens. SLH-DSA/hybrid have no minter: pre-generated pools, calls_per_token = 1000.
+6. **E8 adds a bandwidth factor** (10–1000 Mbit/s, log). The brief's list had none, but bandwidth was JISA's dominant driver; without it RTT is the only network factor.
+7. **Max metadata size is removed from the Morris/LHS factors and studied as a separate feasibility check.** Smoke test (loopback, grpcio 1.84.1 defaults): tokens ≥ 16 KB fail with RESOURCE_EXHAUSTED for **all** variants **including DAFB**, because the register call carries the full token. At 8 KB single calls fail at random (soft-limit zone). With the limit raised to 128 KiB everything works. So DAFB does not widen the feasible region; it only changes cost inside it. Sensitivity runs use 128 KiB on both sides.
+8. **E8 response:** both median and mean latency ratios are reported. The mean is the primary response, because amortization of connection setup and registration (calls_per_conn, calls_per_token) only shows in the mean; the median hides it when the amortized calls are < 50 %.
+9. **Root model:** E6 runs at user level (loopback). E7/E8 orchestrators run as root (netns + tc) but start every benchmark process via `setpriv` as your user; nothing that imports grpc/oqs runs as root.
+
+## 8. Open items
+
+1. ~~Overlap handling~~ agreed (§0).
+2. ~~GitHub repo~~ done: https://github.com/budisentana/dafb-sigma (private).
 3. Free RAM (~2.3 GiB available) is fine for C ≤ 128 but tight if other workloads are running during the full runs.

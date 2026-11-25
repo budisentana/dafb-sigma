@@ -1,0 +1,7 @@
+syntax = "proto3";
+package dafbsigma;
+
+// Minimal unary service for E6-E8: request payload of a chosen size, response of a chosen size.
+message EchoRequest { bytes payload = 1; uint32 response_size = 2; }
+message EchoResponse { bytes payload = 1; }
+service Bench { rpc Echo (EchoRequest) returns (EchoResponse); }
