@@ -49,10 +49,48 @@ def cpu_state():
             "cur_khz": curs}
 
 
+def thermal_state():
+    """Package temperature, intel_pstate perf limits and cumulative hardware throttle counters."""
+    temps = {}
+    for z in glob.glob("/sys/class/thermal/thermal_zone*"):
+        temps[read(f"{z}/type")] = int(read(f"{z}/temp", "0")) / 1000
+    thr = {}
+    for c in glob.glob("/sys/devices/system/cpu/cpu[0-9]*/thermal_throttle"):
+        cpu = c.split("/")[-2]
+        thr[cpu] = {k: int(read(f"{c}/{k}", "0")) for k in
+                    ("core_throttle_count", "package_throttle_count", "core_throttle_total_time_ms",
+                     "package_throttle_total_time_ms")}
+    return {"pkg_temp_c": temps.get("x86_pkg_temp"), "zones_c": temps,
+            "max_perf_pct": read("/sys/devices/system/cpu/intel_pstate/max_perf_pct", "n/a"),
+            "min_perf_pct": read("/sys/devices/system/cpu/intel_pstate/min_perf_pct", "n/a"),
+            "throttle": thr}
+
+
+def throttle_delta(a, b):
+    """Throttle events between two thermal_state() snapshots (core events summed over CPUs, package max)."""
+    core = sum(b["throttle"][c]["core_throttle_count"] - a["throttle"][c]["core_throttle_count"] for c in b["throttle"])
+    pkg = max((b["throttle"][c]["package_throttle_count"] - a["throttle"][c]["package_throttle_count"]
+               for c in b["throttle"]), default=0)
+    return {"core_events": core, "package_events": pkg}
+
+
+def cool_down(max_temp_c=75.0, timeout_s=300):
+    """Wait until the package is below max_temp_c. Returns (seconds waited, final temp)."""
+    import time
+    t0 = time.time()
+    while True:
+        t = thermal_state()["pkg_temp_c"]
+        if t is None or t < max_temp_c or time.time() - t0 > timeout_s:
+            return round(time.time() - t0, 1), t
+        time.sleep(2)
+
+
 def check_cpu_fixed(abort=True):
-    """Fixed = governor 'performance' on every CPU and turbo off (same definition as the JISA runs)."""
+    """Fixed = governor 'performance' on every CPU, turbo off (JISA definition), and no thermald perf cap
+    (intel_pstate max_perf_pct = 100)."""
     st = cpu_state()
-    ok = st["governor"] == ["performance"] and st["no_turbo"] == "1"
+    st["max_perf_pct"] = read("/sys/devices/system/cpu/intel_pstate/max_perf_pct", "n/a")
+    ok = st["governor"] == ["performance"] and st["no_turbo"] == "1" and st["max_perf_pct"] in ("100", "n/a")
     if not ok and abort:
         sys.exit(f"ABORT: CPU frequency not fixed: {st}. Run: sudo bash scripts/cpu_fix.sh")
     return ok, st
