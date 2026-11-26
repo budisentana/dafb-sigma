@@ -21,6 +21,9 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
 - Fixed after the pilot: E8 real-token points recorded token_bytes = 8192 (BASE); now the real length, and every
   E8 row has `token_len`. DESIGN §7.7 refined (DAFB widens the 8–12 KB soft-limit zone).
 - Phase 2 scripts written: `scripts/run_e6.sh`, `run_e7.sh`, `run_e8.sh <stage>`. Estimate ≈ 22–23 h total.
+- Phase 2 runs with remote desktop in use (user has no alternative). Mitigation: gnome-shell /
+  gnome-remote-desktop / Xwayland pinned to CPUs 6-7 (`taskset -a -p -c 6,7`), run started inside `screen`,
+  RDP disconnected during the run. Check run-to-run variance for RDP interference in the analysis.
 - **Next:** user runs E6 → commit results → E7 → commit → E8 feasibility → morris → (analyse Morris, propose
   LHS factors, confirm with user) → lhs → real → commit. Analyse each experiment before the next.
 
