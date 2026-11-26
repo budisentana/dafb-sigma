@@ -12,7 +12,14 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
   Their partial data is in `results/_aborted/` (git-ignored); do not use it.
 - Phases 2–3 not started.
 
-## Blocker: the machine overheats (hardware)
+## Update 2026-11-26: running at a fixed 2.0 GHz (blocker worked around)
+
+User ran heat_test: 3.3 GHz FAIL (100 °C, 10k throttle events); 1.6 OK (70 °C), **2.0 OK (81 °C)**, 2.4 FAIL (90 °C).
+User decided: run everything at 2.0 GHz; anchors are reported as consistency checks, not replications
+(DESIGN.md §0, §7.10). `cpu_fix.sh` / `_run_common.sh` / `util.check_cpu_fixed` now pin min = max = CPU_KHZ
+(default 2000000). The 3.3 GHz heat test in "Next steps" below is superseded: go straight to the pilot.
+
+## Blocker (historical): the machine overheats (hardware)
 
 - Idle ≈ 60 °C; under a 6-CPU load the package hits **99–100 °C within 5 s**; thermald then caps
   `intel_pstate/max_perf_pct` at 30–90 % and toggles turbo back on (`no_turbo` 1 → 0). That is what aborted
@@ -29,14 +36,15 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
 
 ## Next steps once the machine is fixed
 
-1. User runs `sudo bash scripts/heat_test.sh 3300000` → expect OK.
+1. ~~User runs `sudo bash scripts/heat_test.sh 3300000`~~ — superseded: 2.0 GHz passes (see update above).
 2. User runs (in a real terminal; `!` has no tty for sudo):
    `cd ~/projects/dafb-sigma && sudo systemd-inhibit --what=sleep:idle --why="dafb pilot" bash scripts/run_pilot.sh`
    (~30 min + cool-downs). Log: `results/run_*_run_pilot.log`. Ask them not to use remote desktop during runs
    (gnome-shell took ~50 % CPU over RDP).
 3. Analyse the pilot and report to the user (then STOP — the user approves each phase):
    - plausibility; NoMit worse than cache/DAFB; E7 lo N100 anchor in line with JISA E3/E5 (ML-DSA-65
-     loopback ≈ 330–360 µs, N100 ≈ 790 µs NoMit / ≈ 250 µs DAFB at C = 1 — JISA numbers, for sanity only);
+     loopback ≈ 330–360 µs, N100 ≈ 790 µs NoMit / ≈ 250 µs DAFB at C = 1 — JISA numbers at 3.3 GHz, for sanity only;
+     at 2.0 GHz expect crypto-bound parts ≈ 1.65× slower, i.e. ML-DSA-65 loopback roughly 550–600 µs);
    - shared-channel client saturation (`cli_cpu_max_proc_util` near 1.0 at C = 128 means client-bound);
    - open-loop knee (NoMit saturated < 3000 RPS in the aborted pilot, cache/DAFB 3000–5000);
    - E7/E8 netns paths have NEVER run (no root so far) — expect first-run bugs there;

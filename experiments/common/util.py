@@ -85,12 +85,20 @@ def cool_down(max_temp_c=75.0, timeout_s=300):
         time.sleep(2)
 
 
+def target_khz():
+    """Fixed CPU frequency for this repo's runs (kHz). Default 2.0 GHz: the machine overheats at JISA's
+    3.3 GHz (DESIGN.md §7). Overridable via CPU_KHZ, which scripts/_run_common.sh exports."""
+    return int(os.environ.get("CPU_KHZ", "2000000"))
+
+
 def check_cpu_fixed(abort=True):
-    """Fixed = governor 'performance' on every CPU, turbo off (JISA definition), and no thermald perf cap
-    (intel_pstate max_perf_pct = 100)."""
+    """Fixed = governor 'performance' on every CPU, turbo off (JISA definition), no thermald perf cap
+    (intel_pstate max_perf_pct = 100), and scaling_min = scaling_max = target_khz() on every CPU."""
     st = cpu_state()
     st["max_perf_pct"] = read("/sys/devices/system/cpu/intel_pstate/max_perf_pct", "n/a")
-    ok = st["governor"] == ["performance"] and st["no_turbo"] == "1" and st["max_perf_pct"] in ("100", "n/a")
+    st["target_khz"] = target_khz()
+    ok = (st["governor"] == ["performance"] and st["no_turbo"] == "1" and st["max_perf_pct"] in ("100", "n/a")
+          and st["scaling_min_khz"] == [str(st["target_khz"])] and st["scaling_max_khz"] == [str(st["target_khz"])])
     if not ok and abort:
         sys.exit(f"ABORT: CPU frequency not fixed: {st}. Run: sudo bash scripts/cpu_fix.sh")
     return ok, st
@@ -133,6 +141,7 @@ def base_meta(experiment, extra=None):
         "kernel": platform.release(),
         "cpu_model": cpu_model(),
         "cpu_state": cpu_state(),
+        "cpu_target_khz": target_khz(),
         "pinning": {"server": SERVER_CPUS, "clients": CLIENT_CPUS, "orchestrator": ORCH_CPUS},
         "versions": versions(),
     }

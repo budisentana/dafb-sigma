@@ -14,12 +14,12 @@ The JISA paper's **E4 and E5** (repo folders `e6_network/`, `e7_load/`) already 
 | E5 (`e7_load`) | Closed loop, **C ∈ {1, 4, 16, 64}**, one channel per client, ML-DSA-65 (ES256 at 16, 64), loopback and N100; throughput, p50/p99, server CPU/call, RSS, handle-store size; handle-store scaling to 100k entries | **E6** |
 | E2/E3 (`e4_dafb`, `e5_baselines`) | Break-even k* (number of calls needed to recover the registration cost), loopback and N100; HPACK-64k shown to be ineffective | **E8** calls-per-token |
 
-Rule applied below: an overlapping cell is either **cut**, or kept as an **anchor** that is re-run here, reported as a replication, and *not* claimed as a new result.
+Rule applied below: an overlapping cell is either **cut**, or kept as an **anchor** that is re-run here, reported as a reference cell / consistency check (not a strict replication, because the CPU frequency differs: §7.10), and *not* claimed as a new result.
 Two method changes make the new cells genuinely different: (1) a real 1500-byte MTU via veth + network namespaces (JISA used `lo`, whose MTU is 64 KiB, so cold-call/initial-congestion-window effects could not appear); (2) open-loop load and shared-channel multiplexing, neither of which JISA has.
 **Decision (2026-11-26): separate paper, framed as follows.**
 - E8 (sensitivity, break-even surface, feasibility under gRPC metadata limits) is the core contribution.
 - E6/E7 extend JISA only along new axes (shared-channel multiplexing, open loop, C = 2/8/32/128, ML-DSA-44/87 under load; real MTU, cold calls, full RTT × loss × bandwidth grid, C = 16 over WAN).
-- JISA cells are re-run as anchors, reported as replication, and JISA is cited (and disclosed in the cover letter to Sigma).
+- JISA cells are re-run as anchors, reported as reference cells / consistency checks (same configuration, 2.0 GHz instead of 3.3 GHz; the qualitative ordering NoMit / cache / DAFB and where DAFB wins are compared, not absolute values), and JISA is cited (and disclosed in the cover letter to Sigma). *Changed 2026-11-26 from "reported as replication"; see §7.10.*
 
 ## 1. Facts from the inventory
 
@@ -102,6 +102,7 @@ Under 48 h, so **no cuts are required.** Optional cuts if needed, in order: (a) 
 7. **Max metadata size is removed from the Morris/LHS factors and studied as a separate feasibility check.** Smoke test (loopback, grpcio 1.84.1 defaults): tokens ≥ 16 KB fail with RESOURCE_EXHAUSTED for **all** variants **including DAFB**, because the register call carries the full token. At 8 KB single calls fail at random (soft-limit zone). With the limit raised to 128 KiB everything works. So DAFB does not widen the feasible region; it only changes cost inside it. Sensitivity runs use 128 KiB on both sides.
 8. **E8 response:** both median and mean latency ratios are reported. The mean is the primary response, because amortization of connection setup and registration (calls_per_conn, calls_per_token) only shows in the mean; the median hides it when the amortized calls are < 50 %.
 9. **Root model:** E6 runs at user level (loopback). E7/E8 orchestrators run as root (netns + tc) but start every benchmark process via `setpriv` as your user; nothing that imports grpc/oqs runs as root.
+10. **Fixed CPU frequency = 2.0 GHz (not JISA's 3.3 GHz).** Decided with the user 2026-11-26. The machine overheats: `heat_test.sh` (45 s, CPUs 0-5 busy) gave 3.3 GHz → peak 100 °C, thermald cut max_perf_pct to 20 %, measured clock 2.6 GHz, 10,112 throttle events; 2.4 GHz → 90 °C (at the limit); **2.0 GHz → 81 °C, 0 events**; 1.6 GHz → 70 °C. "Fixed" now means governor performance, turbo off, max_perf_pct = 100 **and** scaling_min = scaling_max = 2,000,000 kHz on every CPU (`scripts/cpu_fix.sh`, `util.check_cpu_fixed`; `CPU_KHZ` overrides). Every run's meta.json records `cpu_target_khz`. Consequences: absolute latencies/throughput are not comparable to JISA (crypto ≈ 1.65× slower; network/kernel parts scale less, so ratios may shift); all variants and baselines run at 2.0 GHz, so every comparison inside this paper is valid; anchors become consistency checks (§0); the E8 vs JISA crossover-model comparison uses per-call costs measured here. Paper must state the frequency and the reason. Note also that the JISA runs recorded no temperature/throttling data.
 
 ## 8. Open items
 

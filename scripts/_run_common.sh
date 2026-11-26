@@ -4,6 +4,8 @@ set -euo pipefail
 : "${SUDO_USER:?run via sudo from your user account}"
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 PY="$REPO/venv/bin/python"
+# Fixed CPU frequency for all runs (kHz). 2.0 GHz because the machine overheats at 3.3 GHz (DESIGN.md §7).
+export CPU_KHZ="${CPU_KHZ:-2000000}"
 export PYTHONPATH="$REPO:$REPO/vendor" PYTHONWARNINGS=ignore
 LOG="$REPO/results/run_$(date +%Y%m%d-%H%M)_$(basename "$0" .sh).log"
 mkdir -p "$REPO/results"
@@ -20,7 +22,7 @@ trap cleanup EXIT
 if systemctl is-active --quiet power-profiles-daemon; then
   PPD_WAS_ACTIVE=1; systemctl stop power-profiles-daemon; echo "power-profiles-daemon stopped (restarted at exit)"
 fi
-bash "$REPO/scripts/cpu_fix.sh" fix
+bash "$REPO/scripts/cpu_fix.sh" fix "$CPU_KHZ"
 bash "$REPO/scripts/netns_setup.sh"
 cd "$REPO"
 orch() { taskset -c 6,7 "$PY" -m "$@" 2>&1 | tee -a "$LOG"; }
