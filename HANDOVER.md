@@ -12,6 +12,18 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
   Their partial data is in `results/_aborted/` (git-ignored); do not use it.
 - Phases 2–3 not started.
 
+## Update 2026-11-26 (later): pilot done, Phase 2 approved
+
+- Pilot ran 14:26–14:46 at 2.0 GHz, code 104a125: 0 throttle events, peak 70 °C, no retries, no cool-down waits;
+  netns/netem (E7/E8) worked on first run. Data: `results/*/2026112*_104a125c_pilot/`.
+- JISA consistency (E5 loopback C = 1 p50, JISA → here): NoMit 335 → 526, cache 226 → 338, DAFB 230 → 347 µs
+  (≈ 1.5×, clock ratio 1.65×); same ordering. N100 slows less (1.2–1.6×), as expected.
+- Fixed after the pilot: E8 real-token points recorded token_bytes = 8192 (BASE); now the real length, and every
+  E8 row has `token_len`. DESIGN §7.7 refined (DAFB widens the 8–12 KB soft-limit zone).
+- Phase 2 scripts written: `scripts/run_e6.sh`, `run_e7.sh`, `run_e8.sh <stage>`. Estimate ≈ 22–23 h total.
+- **Next:** user runs E6 → commit results → E7 → commit → E8 feasibility → morris → (analyse Morris, propose
+  LHS factors, confirm with user) → lhs → real → commit. Analyse each experiment before the next.
+
 ## Update 2026-11-26: running at a fixed 2.0 GHz (blocker worked around)
 
 User ran heat_test: 3.3 GHz FAIL (100 °C, 10k throttle events); 1.6 OK (70 °C), **2.0 OK (81 °C)**, 2.4 FAIL (90 °C).
@@ -44,7 +56,7 @@ User decided: run everything at 2.0 GHz; anchors are reported as consistency che
 3. Analyse the pilot and report to the user (then STOP — the user approves each phase):
    - plausibility; NoMit worse than cache/DAFB; E7 lo N100 anchor in line with JISA E3/E5 (ML-DSA-65
      loopback ≈ 330–360 µs, N100 ≈ 790 µs NoMit / ≈ 250 µs DAFB at C = 1 — JISA numbers at 3.3 GHz, for sanity only;
-     at 2.0 GHz expect crypto-bound parts ≈ 1.65× slower, i.e. ML-DSA-65 loopback roughly 550–600 µs);
+     the right C = 1 comparison is JISA E5 loopback p50 335/226/230 µs, see the pilot update above);
    - shared-channel client saturation (`cli_cpu_max_proc_util` near 1.0 at C = 128 means client-bound);
    - open-loop knee (NoMit saturated < 3000 RPS in the aborted pilot, cache/DAFB 3000–5000);
    - E7/E8 netns paths have NEVER run (no root so far) — expect first-run bugs there;

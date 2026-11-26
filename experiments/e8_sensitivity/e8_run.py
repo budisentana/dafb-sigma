@@ -14,6 +14,7 @@ Max metadata size 128 KiB on client and server so every token up to 64 KB is fea
 studied in `feasibility`. Variants nomit, cache, dafb (adaptive: tokens under the HPACK budget stay inline).
 """
 
+import json
 import math
 
 import numpy as np
@@ -68,7 +69,8 @@ def lhs_points(n, factors, seed):
 
 
 def real_points():
-    return [dict(BASE, name=f"real_{k}", design="real", token=k,
+    # token_bytes is set to the real token's length in run_one (BASE's 8192 would mislabel these points).
+    return [dict(BASE, name=f"real_{k}", design="real", token=k, token_bytes=None,
                  calls_per_token=1000 if k in ("HYB-65", "SLH-128f", "SLH-128s") else BASE["calls_per_token"])
             for k in REAL]
 
@@ -85,7 +87,7 @@ def pilot_points():
               dict(token_bytes=2048, payload=262144, calls_per_conn=1, calls_per_token=1, rtt_ms=50, bw_mbit=10, C=1),
               dict(token_bytes=65536, payload=128, calls_per_conn=100, calls_per_token=1000, rtt_ms=100, bw_mbit=10, C=64)]
     pts = [dict(p, name=f"pilot_{i}", design="pilot", token=f"SYN-{p['token_bytes']}") for i, p in enumerate(spread)]
-    pts.append(dict(BASE, name="pilot_real_ML-DSA-65", design="real", token="ML-DSA-65"))
+    pts.append(dict(BASE, name="pilot_real_ML-DSA-65", design="real", token="ML-DSA-65", token_bytes=None))
     return pts
 
 
@@ -127,6 +129,11 @@ def main():
 
     token_cache = {}
 
+    def token_len(ts):
+        """Actual token length in chars, [min, max], from the token/verify set written by tokens.py."""
+        with open(ts) as f:
+            return json.load(f)["token_len"]
+
     def token_files(kind, need_pool):
         if kind not in token_cache:
             if kind.startswith("SYN-") or kind.startswith("ML-DSA"):
@@ -141,13 +148,19 @@ def main():
             net.set_link(None, 0, 0)
             ts = token_files(p["token"], 4)[1]
             meta = ["--max-metadata-kib", p["max_meta_kib"]]
+            tl = token_len(ts)
             for v in VARIANTS:
                 rows.append(run_point(run_dir, p["name"], v, "seq", ["--warmup-calls", 0, "--calls", 20] + meta, ts,
                                       server_args=meta))
+            for r in rows:
+                r["token_len"] = tl
             return rows
         C = p["C"]
         pool = max(64, C * 8)
         mfile, ts = token_files(p["token"], pool)
+        tl = token_len(ts)
+        if p["design"] == "real":
+            p["token_bytes"] = tl[1]        # recorded as f_token_bytes by the runner
         net.set_link(p["bw_mbit"], p["rtt_ms"], 0)
         meta = ["--max-metadata-kib", MAX_META_KIB]
         lg = ["--clients", C, "--procs", min(4, C), "--calls-per-conn", p["calls_per_conn"],
@@ -156,6 +169,8 @@ def main():
         for v in VARIANTS:
             rows.append(run_point(run_dir, p["name"], v, "mixed", lg, ts, net.NS_SRV, net.NS_CLI,
                                   server_args=meta, timed=(warm, meas)))
+        for r in rows:
+            r["token_len"] = tl
         return rows
 
     run_experiment("e8_sensitivity", a, points, run_one, extra_meta=extra)
