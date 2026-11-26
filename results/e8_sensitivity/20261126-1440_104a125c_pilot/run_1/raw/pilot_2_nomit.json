@@ -1,0 +1,51 @@
+{
+ "mode": "mixed",
+ "config": {
+  "mode": "mixed",
+  "variant": "nomit",
+  "target": "10.77.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/SYN-2048_minterpub.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e8_sensitivity/20261126-1440_104a125c_pilot/run_1/raw/pilot_2_nomit",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 1,
+  "clients": 1,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795675234.975366,
+  "warmup": 2.0,
+  "measure": 10.0,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 1,
+  "calls_per_token": 1,
+  "minter": "/home/budi/projects/dafb-sigma/keys/tokensets/SYN-2048_minter.json",
+  "payload": 262144,
+  "resp": 64,
+  "max_metadata_kib": 128.0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "proc": 0,
+   "clients": 1,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 0.11999999999999998,
+   "tcp_window": {
+    "ActiveOpens": 21,
+    "OutSegs": 4033,
+    "RetransSegs": 0
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 21,
+ "errors": 0
+}
