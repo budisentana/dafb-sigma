@@ -166,11 +166,14 @@ def main():
         lg = ["--clients", C, "--procs", min(4, C), "--calls-per-conn", p["calls_per_conn"],
               "--calls-per-token", p["calls_per_token"], "--payload", p["payload"], "--resp", 64,
               "--warmup", warm, "--measure", meas] + meta + (["--minter", mfile] if mfile else [])
+        tw = {}
         for v in VARIANTS:
+            tw[v] = net.drain_time_wait(net.NS_CLI)    # previous variant's closed connections (morris_047)
             rows.append(run_point(run_dir, p["name"], v, "mixed", lg, ts, net.NS_SRV, net.NS_CLI,
                                   server_args=meta, timed=(warm, meas)))
         for r in rows:
             r["token_len"] = tl
+            r["time_wait_drain_s"], r["time_wait_at_start"] = tw[r["variant"]]
         return rows
 
     run_experiment("e8_sensitivity", a, points, run_one, extra_meta=extra)

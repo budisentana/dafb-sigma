@@ -57,3 +57,53 @@ disconnected during runs); run-to-run CIs are ≤ 1 % of the mean in E6, so no s
 - The pilot report's cold-call numbers mixed first and second calls (loadgen summary `p50_us`); the stored
   `first_*` / `second_*` fields are correct and are used above. Corrected: DAFB reconnect is 25 % faster on
   `lo` N100 (2.08 vs 2.78 ms) and 61 % at 10 Mbit/s, not "≈ 35 %".
+
+## E8 — feasibility (5 runs × 20 sequential calls, loopback)
+
+Code a283beb, 28 Nov 01:13–01:23; 0 throttling. Failure = RESOURCE_EXHAUSTED (grpc status 8).
+
+| token (chars) | default limits: NoMit / cache / DAFB failed | 128 KiB |
+|---|---|---|
+| SYN 4,095 | 0 / 0 / 0 % | 0 |
+| SYN 8,191 | 8 / 6 / 0 % | 0 |
+| SLH-DSA-128s 10,803 | 36 / 35 / 0 % | 0 |
+| SYN 12,287 | 56 / 63 / 7 % | 0 |
+| ≥ 16,383 (SYN 16–64 KB, SLH-DSA-128f 23,112) | 100 / 100 / 100 % | 0 |
+
+- Between gRPC's soft (8 KiB) and hard (16 KiB) limits a call is rejected with a probability that rises with
+  size: NoMit/cache fail ≈ (size − 8 KiB) / 8 KiB of calls. **DAFB keeps working in this zone** because only
+  its register call carries the full token (0 % up to 10.8 KB, 7 % at 12.3 KB when that one call is rejected).
+  Caveat: with a fresh token per call (calls_per_token = 1) DAFB would register every call and fail like the
+  others; the 20 calls here share one token.
+- **Above 16 KiB nothing works without raising the limit**, DAFB included. With 128 KiB every size works;
+  then DAFB's latency is flat (≈ 375–385 µs) while NoMit grows with size (674 → 1,354 µs) and cache grows
+  slowly (369 → 660 µs).
+
+## E8 — Morris screening (r = 10 trajectories × 8 = 80 points, 1 replicate)
+
+Code a283beb, 28 Nov 01:23–03:05; 0 errors, 0 throttling, peak 74 °C. Response = log(mean latency ratio).
+
+| factor | μ* log B_cache | μ* log B_none | note |
+|---|---|---|---|
+| bandwidth | **0.74** | **0.53** | μ < 0: gain shrinks with bandwidth |
+| token size | **0.54** | **0.55** | μ > 0 |
+| payload | **0.35** | **0.42** | μ < 0: large payloads dilute the gain |
+| RTT | 0.12 | 0.20 | |
+| C | 0.11 | 0.10 | |
+| calls per connection | 0.10 | 0.11 | |
+| calls per token | 0.07 | 0.09 | μ > 0 in every response |
+
+- σ > μ* for every factor: effects are strongly interactive (DAFB only helps when the token is large *and*
+  bandwidth is limited *and* the payload is small), as expected. CIs are wide (r = 10); the top three are
+  clearly separated from the rest, the bottom four are not separable from each other.
+- B_cache over the 80 points: median 1.00, 90th percentile 1.83, max 18.3; DAFB is slower than cache at
+  34 points, by at most 3 % (interceptor overhead).
+- DAFB's client does ≈ 150 µs more CPU per call than the bearer-token client in reconnect-heavy points
+  (morris_036–038); server CPU per call is lower than cache's.
+- **Artifact (harness, fixed for LHS):** morris_047 (calls_per_conn = 1, single-use 4 KB tokens, RTT 0) shows
+  cache and DAFB 60–70 % slower than NoMit. The cause is not DAFB/cache work (server CPU per call equal) but the
+  client: NoMit, which runs first, opened ≈ 24k connections, whose TIME_WAIT sockets left the next variants
+  few free ephemeral ports (range 32768–60999), so their client CPU per call rose 1.6–1.7×. Only this point
+  exceeded ~9k connections; points with ≤ 9k show no effect. Ranking without its trajectory is unchanged
+  (bandwidth 0.81, token 0.48, payload 0.38, RTT 0.13). Fix: `net.drain_time_wait` before every E8 variant
+  (rows record `time_wait_drain_s`, `time_wait_at_start`).

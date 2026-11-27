@@ -12,6 +12,15 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
   Their partial data is in `results/_aborted/` (git-ignored); do not use it.
 - Phases 2–3 not started.
 
+## Update 2026-11-28: E8 feasibility + Morris done
+
+- Feasibility (5 runs) and Morris (80 points) ran 01:13–03:05, code a283beb, clean. Analysis:
+  `analysis/e8_screening.py`, findings in `analysis/SUMMARY.md`.
+- Morris ranking: bandwidth > token size > payload >> RTT ≈ C ≈ calls/conn ≈ calls/token.
+- TIME_WAIT artifact at morris_047 found and fixed (drain before each E8 variant).
+- **Next:** user confirms LHS factors (proposed: token_bytes, bw_mbit, payload, rtt_ms, calls_per_token;
+  calls_per_conn = 100 and C = 4 fixed at BASE), then `run_e8.sh lhs <factors>` and `run_e8.sh real`.
+
 ## Update 2026-11-27: E6 and E7 done (Phase 2)
 
 - E6 + E7 ran back-to-back 26 Nov 16:50 → 27 Nov 07:32, code c7af6af, 5 runs each, 0 errors, 0 throttling.

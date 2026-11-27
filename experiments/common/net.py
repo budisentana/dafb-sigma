@@ -76,3 +76,25 @@ def established(ns, port):
     if ns:
         cmd = ["ip", "netns", "exec", ns] + cmd
     return len([l for l in _run(cmd, check=False).splitlines() if l.strip()])
+
+
+def time_wait(ns):
+    """Number of TCP sockets in TIME_WAIT in namespace `ns` (None = current)."""
+    cmd = ["ss", "-Htn", "state", "time-wait"]
+    if ns:
+        cmd = ["ip", "netns", "exec", ns] + cmd
+    return len([l for l in _run(cmd, check=False).splitlines() if l.strip()])
+
+
+def drain_time_wait(ns, max_sockets=2000, timeout_s=75):
+    """Wait until TIME_WAIT sockets in `ns` drop below max_sockets (they expire after 60 s).
+    A variant that opens ~24k connections leaves the next variant with few free ephemeral ports
+    (default range 32768-60999), which inflated its client CPU and latency (E8 Morris point morris_047).
+    Returns (seconds waited, TIME_WAIT count at start)."""
+    import time
+    t0, n0 = time.time(), time_wait(ns)
+    n = n0
+    while n >= max_sockets and time.time() - t0 < timeout_s:
+        time.sleep(2)
+        n = time_wait(ns)
+    return round(time.time() - t0, 1), n0

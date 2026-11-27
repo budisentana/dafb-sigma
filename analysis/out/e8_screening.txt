@@ -1,0 +1,101 @@
+## Feasibility: % failed calls (5 runs x 20 calls), default grpcio limits (meta 0) and 128 KiB
+variant                             cache   dafb  nomit
+token_len f_token   f_max_meta_kib                     
+4095      SYN-4096  0                 0.0    0.0    0.0
+                    128               0.0    0.0    0.0
+8191      SYN-8192  0                 6.0    0.0    8.0
+                    128               0.0    0.0    0.0
+10803     SLH-128s  0                35.0    0.0   36.0
+                    128               0.0    0.0    0.0
+12287     SYN-12288 0                63.0    7.0   56.0
+                    128               0.0    0.0    0.0
+16383     SYN-16384 0               100.0  100.0  100.0
+                    128               0.0    0.0    0.0
+23112     SLH-128f  0               100.0  100.0  100.0
+                    128               0.0    0.0    0.0
+24575     SYN-24576 0               100.0  100.0  100.0
+                    128               0.0    0.0    0.0
+32767     SYN-32768 0               100.0  100.0  100.0
+                    128               0.0    0.0    0.0
+65535     SYN-65536 0               100.0  100.0  100.0
+                    128               0.0    0.0    0.0
+
+## Morris logB_cache_mean [all]
+         factor  mu_star     mu  sigma  mu_star_ci
+        bw_mbit    0.741 -0.704  1.404       0.917
+    token_bytes    0.544  0.534  1.192       0.786
+        payload    0.349 -0.179  0.666       0.350
+         rtt_ms    0.120 -0.115  0.271       0.128
+              C    0.107  0.018  0.198       0.103
+ calls_per_conn    0.103 -0.028  0.237       0.126
+calls_per_token    0.072  0.069  0.125       0.073
+
+## Morris logB_cache_median [all]
+         factor  mu_star     mu  sigma  mu_star_ci
+        bw_mbit    0.843 -0.806  1.558       0.979
+    token_bytes    0.583  0.582  1.282       0.752
+        payload    0.466 -0.283  0.906       0.453
+              C    0.165  0.014  0.312       0.139
+         rtt_ms    0.155 -0.135  0.310       0.162
+ calls_per_conn    0.130 -0.041  0.267       0.137
+calls_per_token    0.077  0.062  0.134       0.064
+
+## Morris logB_none_mean [all]
+         factor  mu_star     mu  sigma  mu_star_ci
+    token_bytes    0.546  0.531  1.194       0.760
+        bw_mbit    0.530 -0.489  1.097       0.607
+        payload    0.418 -0.228  0.704       0.330
+         rtt_ms    0.195 -0.193  0.489       0.327
+ calls_per_conn    0.105 -0.025  0.234       0.114
+              C    0.099  0.049  0.220       0.115
+calls_per_token    0.086  0.076  0.134       0.083
+
+## Morris log_thr_gain_cache [all]
+         factor  mu_star     mu  sigma  mu_star_ci
+        bw_mbit    0.775 -0.711  1.405       0.736
+    token_bytes    0.546  0.534  1.192       0.784
+        payload    0.353 -0.172  0.653       0.354
+         rtt_ms    0.126 -0.106  0.271       0.142
+              C    0.120  0.046  0.191       0.087
+ calls_per_conn    0.103 -0.026  0.232       0.130
+calls_per_token    0.073  0.069  0.125       0.067
+
+## Morris logB_cache_mean [without_traj_5]
+         factor  mu_star     mu  sigma  mu_star_ci
+        bw_mbit    0.812 -0.793  1.458       0.847
+    token_bytes    0.484  0.472  1.247       0.722
+        payload    0.379 -0.190  0.706       0.364
+         rtt_ms    0.133 -0.127  0.284       0.171
+              C    0.119  0.021  0.210       0.103
+ calls_per_conn    0.115 -0.032  0.252       0.156
+calls_per_token    0.068  0.064  0.131       0.076
+
+## Morris logB_cache_median [without_traj_5]
+         factor  mu_star     mu  sigma  mu_star_ci
+        bw_mbit    0.916 -0.916  1.611       0.949
+    token_bytes    0.524  0.524  1.345       0.877
+        payload    0.490 -0.286  0.961       0.469
+              C    0.182  0.018  0.331       0.154
+         rtt_ms    0.173 -0.150  0.325       0.200
+ calls_per_conn    0.145 -0.045  0.283       0.134
+calls_per_token    0.073  0.056  0.141       0.077
+
+## Morris logB_none_mean [without_traj_5]
+         factor  mu_star     mu  sigma  mu_star_ci
+        bw_mbit    0.578 -0.555  1.143       0.657
+    token_bytes    0.486  0.469  1.249       0.765
+        payload    0.383 -0.335  0.656       0.414
+         rtt_ms    0.216 -0.214  0.514       0.339
+ calls_per_conn    0.116 -0.028  0.248       0.126
+              C    0.109  0.055  0.232       0.127
+calls_per_token    0.083  0.072  0.142       0.085
+
+## Morris log_thr_gain_cache [without_traj_5]
+         factor  mu_star     mu  sigma  mu_star_ci
+        bw_mbit    0.834 -0.816  1.447       1.005
+    token_bytes    0.485  0.472  1.247       0.782
+        payload    0.376 -0.175  0.692       0.364
+         rtt_ms    0.140 -0.117  0.285       0.201
+              C    0.131  0.049  0.202       0.089
+ calls_per_conn    0.114 -0.029  0.246       0.133
+calls_per_token    0.068  0.065  0.132       0.080
