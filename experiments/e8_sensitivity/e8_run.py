@@ -102,7 +102,7 @@ def main():
     a = ap.parse_args()
     if a.design == "pilot":
         a.pilot = True
-    if a.design in ("pilot", "morris", "feasibility") and a.runs == 5:
+    if a.design in ("pilot", "morris") and a.runs == 5:   # feasibility: 5 runs (cheap; failure-rate CIs)
         a.runs = 1
     if not net.is_root() or not net.netns_exists():
         raise SystemExit("E8 needs root and the namespaces: sudo bash scripts/run_e8.sh (or run_pilot.sh)")

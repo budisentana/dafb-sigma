@@ -5,7 +5,7 @@
 #   sudo systemd-inhibit --what=sleep:idle --why="dafb e8" bash scripts/run_e8.sh morris
 #   sudo systemd-inhibit --what=sleep:idle --why="dafb e8" bash scripts/run_e8.sh lhs token_bytes,rtt_ms,bw_mbit,calls_per_token
 #   sudo systemd-inhibit --what=sleep:idle --why="dafb e8" bash scripts/run_e8.sh real
-# feasibility and morris: 1 run (see e8_run.py); lhs and real: 5 runs.
+# morris: 1 run (trajectories give repetition); feasibility, lhs and real: 5 runs.
 STAGE="${1:-}"; FACTORS="${2:-}"
 case "$STAGE" in
   feasibility|morris|real) ;;

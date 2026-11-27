@@ -1,0 +1,59 @@
+# SUMMARY — Sigma experiments E6–E8
+
+All numbers: fixed 2.0 GHz (DESIGN.md §7.10), 5 independent runs, mean ± 95 % CI (Student t) of per-run
+statistics. Tables: `analysis/out/` (regenerate with `analysis/e6_e7_tables.py`). ML-DSA-65 unless stated.
+Variants: NoMit (verify every call), cache (verified-token cache, best fair baseline), DAFB (adaptive).
+
+## Run integrity (E6, E7)
+
+| | code | wall | points | errors | throttle events | peak temp |
+|---|---|---|---|---|---|---|
+| E6 | c7af6af | 5 × 1.25 h (16:50–23:06, 26 Nov) | 38 × 3 variants × 5 | 0 | 0 | 78 °C |
+| E7 | c7af6af | 5 × 1.69 h (23:06–07:32) | 111 × 3–4 variants × 5 | 0 | 0 | 69 °C |
+
+CPU fixed at 2.0 GHz at start and end of every run; no retries. Remote desktop was in use (pinned to CPUs 6-7,
+disconnected during runs); run-to-run CIs are ≤ 1 % of the mean in E6, so no sign of interference.
+
+## E6 — concurrency (loopback)
+
+- **Closed loop, saturation.** The server (2 logical CPUs) saturates from C = 4; beyond that latency grows
+  linearly with C at constant throughput. Plateau throughput (C ≥ 4): NoMit ≈ 2,470–2,590 rps, cache ≈ 3,690–3,940,
+  **DAFB ≈ 4,100–4,300 rps (+10–11 % vs cache, +60–65 % vs NoMit)**. p50 at C = 128: 51.8 / 34.8 / 31.3 ms.
+- **C = 1:** cache 2,982 ± 14 rps, DAFB 2,893 ± 15 (−3 %; interceptor overhead visible when unloaded),
+  NoMit 1,915 ± 9. Consistent with JISA "DAFB on par with cache" at C = 1.
+- **Shared channel vs one channel per client:** no material difference (≤ 3 %) at any C. The single client
+  process is not the bottleneck (max per-process CPU 0.82 at C = 128, DAFB).
+- **Token size (ML-DSA-44/65/87):** NoMit throughput falls with size (C = 16: 2,652 / 2,548 / 2,381 rps);
+  cache and DAFB are flat. Server CPU per call at C = 16: NoMit 621 / 658 / 723 µs, cache ≈ 430–450, DAFB ≈ 390–405.
+- **Open loop (SLO p99 ≤ 10 ms and ≥ 99 % achieved), max sustainable rate, identical in all 5 runs:**
+  **NoMit 2,500, cache 3,500, DAFB 4,000 rps** (grid step 500 rps). DAFB at 4,000: p99 0.9 ms; cache at 4,000:
+  p99 2.8 s, 91 % achieved.
+
+## E7 — network conditions (veth, MTU 1500, netem)
+
+- **Warm sequential calls:** DAFB's gain is the token's transmission time, so it only matters where bandwidth is
+  tight. 10 Mbit/s: **−3.5 to −4.2 ms per call at every RTT** (RTT 0: 0.82 vs 4.99 ms cache). 100 Mbit/s:
+  −0.4 ms at RTT 0, ≤ 0.3 ms at RTT ≥ 10 ms. 1 Gbit/s: on par (≤ 0.3 ms either way).
+- **C = 16 throughput:** at 10 Mbit/s NoMit and cache are link-bound at 240 rps; **DAFB 3,700 rps at RTT 0
+  (15×), 1,444 at 10 ms (6×), 313 at 50 ms (1.3×)**; at 150 ms all are RTT-bound (~105 rps). At 100 Mbit/s
+  RTT 0: 2,402 vs 4,139 rps (link-bound vs server-bound).
+- **Finding — DAFB under packet loss (new, robust in 5/5 runs):** at 2 % loss with ≥ 100 Mbit/s, DAFB's
+  C = 16 throughput is **5–20 % lower than cache** (1 Gbit/s RTT 0: 2,023 vs 2,546 rps; 100 Mbit/s RTT 10:
+  868 vs 948), although its median is far lower (497 vs 785 µs) and it has fewer drops per call. Cause in the
+  data: **3.2–3.3 % of DAFB calls stall > 150 ms vs 2.3 % for cache/NoMit**, and those stalls account for 42–86 % of DAFB's
+  total latency (vs 25–77 % for cache). Hypothesis: a DAFB request fits in one TCP segment, so a lost request cannot be repaired by
+  fast retransmit (no later segments to trigger duplicate ACKs) and waits for a loss probe / RTO (≥ 200 ms);
+  a 4.7 KB token spans ~4 segments, so most of its losses are fast-retransmitted. **Not yet confirmed**: needs
+  TCP counters (TCPLossProbes, TCPTimeouts) or a capture. At 0.5 % loss the effect is smaller and DAFB still wins.
+- **Cold first call** (new connection; latency ≈ 3 RTT for every variant): DAFB's register call is
+  0.33–0.4 ms slower than cache (verify + handle issue). **DAFB reconnect** (handle already held) saves the
+  token's transmission: 10 Mbit/s −4.4 ms (RTT 0: 2.78 vs 7.14 ms, −61 %); ≥ 100 Mbit/s −0.4 to −0.8 ms at
+  RTT 0, ≤ 0.5 ms otherwise. Loss did not change first-call medians (CIs ≤ 0.1 ms).
+- **Method check:** 100 Mbit/s / 0 / 0 on `lo` (JISA method) and on veth agree (warm 0.40 vs 0.39 ms DAFB,
+  C = 16 2,402 rps NoMit/cache on both).
+
+## Corrections to earlier (pilot) statements
+
+- The pilot report's cold-call numbers mixed first and second calls (loadgen summary `p50_us`); the stored
+  `first_*` / `second_*` fields are correct and are used above. Corrected: DAFB reconnect is 25 % faster on
+  `lo` N100 (2.08 vs 2.78 ms) and 61 % at 10 Mbit/s, not "≈ 35 %".

@@ -45,7 +45,7 @@ Two method changes make the new cells genuinely different: (1) a real 1500-byte 
 | Channel mode | shared (1 HTTP/2 conn) / one per client | shared = **new** |
 | Token | ML-DSA-65; ML-DSA-44 and -87 at C ∈ {1, 16, 64} | 44/87 under load = new |
 | Link | loopback only (N100 was covered by JISA E5) | — |
-| Open-loop sweep | ML-DSA-65, shared channel, rates 1k–8k RPS in 8 steps; SLO **p99 ≤ 10 ms** (≈ 30× the unloaded p50 of ~330 µs); max sustainable RPS = highest rate where SLO holds and achieved ≥ 99 % of offered | **new** |
+| Open-loop sweep | ML-DSA-65, shared channel, rates ~~1k–8k RPS in 8 steps~~ **500–5,000 rps in 10 steps** (as run; pilot showed every knee < 5k); SLO **p99 ≤ 10 ms** (≈ 30× the unloaded p50 of ~330 µs); max sustainable RPS = highest rate where SLO holds and achieved ≥ 99 % of offered | **new** |
 
 Per point: 5 s warm-up + 30 s measurement. Metrics as in the brief (RPS, p50/p95/p99, client and server CPU per call, server RSS, errors).
 Points per run: 48 (ML-DSA-65) + 36 (44/87) + 24 (open loop) = 108 × ~40 s ≈ **72 min/run → ≈ 6.0 h for 5 runs.**

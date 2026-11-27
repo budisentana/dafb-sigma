@@ -12,6 +12,17 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
   Their partial data is in `results/_aborted/` (git-ignored); do not use it.
 - Phases 2–3 not started.
 
+## Update 2026-11-27: E6 and E7 done (Phase 2)
+
+- E6 + E7 ran back-to-back 26 Nov 16:50 → 27 Nov 07:32, code c7af6af, 5 runs each, 0 errors, 0 throttling.
+  Results: `results/e6_concurrency/20261126-1650_c7af6aff/`, `results/e7_network/20261126-2306_c7af6aff/`.
+- Analysis: `analysis/e6_e7_tables.py` → `analysis/out/`, findings in `analysis/SUMMARY.md`.
+- Key new finding: DAFB throughput 5–20 % below cache at 2 % loss (more >150 ms stalls; hypothesis:
+  single-segment requests can't use fast retransmit). Unconfirmed; a small TCP-counter follow-up was proposed.
+- Cold rows: use `first_*`/`second_*`; `p50_us`/`mean_us` mix both calls (pilot report was corrected).
+- E8 feasibility now runs 5 times (was 1). **Next:** `run_e8.sh feasibility` then `morris` (can be chained),
+  then analyse Morris and propose LHS factors to the user.
+
 ## Update 2026-11-26 (later): pilot done, Phase 2 approved
 
 - Pilot ran 14:26–14:46 at 2.0 GHz, code 104a125: 0 throttle events, peak 70 °C, no retries, no cool-down waits;
