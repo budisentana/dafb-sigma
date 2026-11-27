@@ -1,0 +1,45 @@
+{
+ "variant": "cache",
+ "pid": 516080,
+ "rss_kb": 57140,
+ "cpu_user_s": 4.79,
+ "cpu_sys_s": 1.48,
+ "interceptor": {
+  "verified": 13632,
+  "rejected_token": 0,
+  "issued": 0,
+  "handle_hit": 0,
+  "handle_miss": 0,
+  "missing": 0
+ },
+ "handles": 0,
+ "cache": {
+  "hit": 12224,
+  "miss": 1408,
+  "rejected": 0
+ },
+ "cache_entries": 1408,
+ "options": [
+  [
+   "grpc.max_metadata_size",
+   131072
+  ],
+  [
+   "grpc.absolute_max_metadata_size",
+   131072
+  ],
+  [
+   "grpc.max_receive_message_length",
+   8388608
+  ],
+  [
+   "grpc.max_send_message_length",
+   8388608
+  ],
+  [
+   "grpc.so_reuseport",
+   0
+  ]
+ ],
+ "time": 1795801629.4703605
+}

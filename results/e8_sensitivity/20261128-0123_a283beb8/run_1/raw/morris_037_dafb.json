@@ -1,0 +1,112 @@
+{
+ "mode": "mixed",
+ "config": {
+  "mode": "mixed",
+  "variant": "dafb",
+  "target": "10.77.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/SYN-4096_minterpub.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e8_sensitivity/20261128-0123_a283beb8/run_1/raw/morris_037_dafb",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 4,
+  "clients": 64,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795804155.022362,
+  "warmup": 2.0,
+  "measure": 20.0,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 10,
+  "calls_per_token": 1000,
+  "minter": "/home/budi/projects/dafb-sigma/keys/tokensets/SYN-4096_minter.json",
+  "payload": 2580,
+  "resp": 64,
+  "max_metadata_kib": 128.0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "proc": 0,
+   "clients": 16,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 10.059999999999999,
+   "tcp_window": {
+    "ActiveOpens": 7028,
+    "OutSegs": 234924,
+    "RetransSegs": 45
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 32,
+    "reference": 19374,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  },
+  {
+   "proc": 1,
+   "clients": 16,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 10.09,
+   "tcp_window": {
+    "ActiveOpens": 7028,
+    "OutSegs": 234921,
+    "RetransSegs": 45
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 32,
+    "reference": 19398,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  },
+  {
+   "proc": 2,
+   "clients": 16,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 9.99,
+   "tcp_window": {
+    "ActiveOpens": 7028,
+    "OutSegs": 234910,
+    "RetransSegs": 45
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 32,
+    "reference": 19470,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  },
+  {
+   "proc": 3,
+   "clients": 16,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 9.91,
+   "tcp_window": {
+    "ActiveOpens": 7028,
+    "OutSegs": 234911,
+    "RetransSegs": 45
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 32,
+    "reference": 19398,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 70526,
+ "errors": 0
+}

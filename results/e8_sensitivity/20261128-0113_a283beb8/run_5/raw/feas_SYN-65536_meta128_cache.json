@@ -1,0 +1,54 @@
+{
+ "mode": "seq",
+ "config": {
+  "mode": "seq",
+  "variant": "cache",
+  "target": "127.0.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/SYN-65536_minterpub.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e8_sensitivity/20261128-0113_a283beb8/run_5/raw/feas_SYN-65536_meta128_cache",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 4,
+  "clients": 1,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795800180.683448,
+  "warmup": 5,
+  "measure": 30,
+  "warmup_calls": 0,
+  "calls": 20,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 1000000,
+  "calls_per_token": 1000000,
+  "minter": "",
+  "payload": 128,
+  "resp": 64,
+  "max_metadata_kib": 128.0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "first_call_ns": 7579497,
+   "first_call_code": 0,
+   "tcp_measure": {
+    "ActiveOpens": 0,
+    "OutSegs": 80,
+    "RetransSegs": 0
+   },
+   "tcp_total": {
+    "ActiveOpens": 1,
+    "OutSegs": 98,
+    "RetransSegs": 0
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 20,
+ "errors": 0
+}

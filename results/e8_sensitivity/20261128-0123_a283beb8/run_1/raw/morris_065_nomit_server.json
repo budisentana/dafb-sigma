@@ -1,0 +1,41 @@
+{
+ "variant": "nomit",
+ "pid": 885481,
+ "rss_kb": 105404,
+ "cpu_user_s": 6.45,
+ "cpu_sys_s": 8.87,
+ "interceptor": {
+  "verified": 1353,
+  "rejected_token": 0,
+  "issued": 0,
+  "handle_hit": 0,
+  "handle_miss": 0,
+  "missing": 0
+ },
+ "handles": 0,
+ "cache": null,
+ "cache_entries": null,
+ "options": [
+  [
+   "grpc.max_metadata_size",
+   131072
+  ],
+  [
+   "grpc.absolute_max_metadata_size",
+   131072
+  ],
+  [
+   "grpc.max_receive_message_length",
+   8388608
+  ],
+  [
+   "grpc.max_send_message_length",
+   8388608
+  ],
+  [
+   "grpc.so_reuseport",
+   0
+  ]
+ ],
+ "time": 1795803662.7920032
+}

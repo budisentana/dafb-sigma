@@ -1,0 +1,247 @@
+{
+  "experiment": "e8_sensitivity",
+  "git_commit": "a283beb88a23d52a4b66f6becab7d42009304024",
+  "dafb_commit": "b7a0e6b16bb5a165dac4d07d1bb74ef82b6e59a8",
+  "timestamp": "2026-11-28T01:17:15+08:00",
+  "kernel": "7.0.0-44-generic",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i3-12100",
+  "cpu_state": {
+    "governor": [
+      "performance"
+    ],
+    "scaling_min_khz": [
+      "2000000"
+    ],
+    "scaling_max_khz": [
+      "2000000"
+    ],
+    "no_turbo": "1",
+    "cur_khz": [
+      1168176,
+      1393033,
+      1184508,
+      2000000,
+      1200122,
+      799038,
+      1999979,
+      2000071
+    ]
+  },
+  "cpu_target_khz": 2000000,
+  "pinning": {
+    "server": "4,5",
+    "clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "orchestrator": "6,7"
+  },
+  "versions": {
+    "python": "3.14.4",
+    "grpcio": "1.84.1"
+  },
+  "run": 3,
+  "pilot": false,
+  "cpu_fixed": true,
+  "is_root": true,
+  "point_order": [
+    "feas_SYN-4096_meta128",
+    "feas_SYN-24576_meta128",
+    "feas_SYN-8192_meta0",
+    "feas_SYN-32768_meta0",
+    "feas_SYN-12288_meta0",
+    "feas_SYN-8192_meta128",
+    "feas_SLH-128s_meta0",
+    "feas_SYN-12288_meta128",
+    "feas_SYN-4096_meta0",
+    "feas_SYN-16384_meta0",
+    "feas_SYN-65536_meta0",
+    "feas_SYN-24576_meta0",
+    "feas_SYN-65536_meta128",
+    "feas_SLH-128f_meta128",
+    "feas_SLH-128f_meta0",
+    "feas_SYN-16384_meta128",
+    "feas_SYN-32768_meta128",
+    "feas_SLH-128s_meta128"
+  ],
+  "points": [
+    {
+      "name": "feas_SYN-4096_meta0",
+      "design": "feasibility",
+      "token": "SYN-4096",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SYN-4096_meta128",
+      "design": "feasibility",
+      "token": "SYN-4096",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SYN-8192_meta0",
+      "design": "feasibility",
+      "token": "SYN-8192",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SYN-8192_meta128",
+      "design": "feasibility",
+      "token": "SYN-8192",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SYN-12288_meta0",
+      "design": "feasibility",
+      "token": "SYN-12288",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SYN-12288_meta128",
+      "design": "feasibility",
+      "token": "SYN-12288",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SYN-16384_meta0",
+      "design": "feasibility",
+      "token": "SYN-16384",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SYN-16384_meta128",
+      "design": "feasibility",
+      "token": "SYN-16384",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SYN-24576_meta0",
+      "design": "feasibility",
+      "token": "SYN-24576",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SYN-24576_meta128",
+      "design": "feasibility",
+      "token": "SYN-24576",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SYN-32768_meta0",
+      "design": "feasibility",
+      "token": "SYN-32768",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SYN-32768_meta128",
+      "design": "feasibility",
+      "token": "SYN-32768",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SYN-65536_meta0",
+      "design": "feasibility",
+      "token": "SYN-65536",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SYN-65536_meta128",
+      "design": "feasibility",
+      "token": "SYN-65536",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SLH-128s_meta0",
+      "design": "feasibility",
+      "token": "SLH-128s",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SLH-128s_meta128",
+      "design": "feasibility",
+      "token": "SLH-128s",
+      "max_meta_kib": 128
+    },
+    {
+      "name": "feas_SLH-128f_meta0",
+      "design": "feasibility",
+      "token": "SLH-128f",
+      "max_meta_kib": 0
+    },
+    {
+      "name": "feas_SLH-128f_meta128",
+      "design": "feasibility",
+      "token": "SLH-128f",
+      "max_meta_kib": 128
+    }
+  ],
+  "design": "feasibility",
+  "warmup_s": 2,
+  "measure_s": 20,
+  "max_metadata_kib": 128,
+  "base": {
+    "token_bytes": 8192,
+    "payload": 1024,
+    "calls_per_conn": 100,
+    "calls_per_token": 100,
+    "rtt_ms": 10,
+    "bw_mbit": 100,
+    "C": 4
+  },
+  "factor_bounds": {
+    "token_bytes": [
+      10,
+      16
+    ],
+    "payload": [
+      7,
+      20
+    ],
+    "calls_per_conn": [
+      0,
+      3
+    ],
+    "calls_per_token": [
+      0,
+      3
+    ],
+    "rtt_ms": [
+      0,
+      100
+    ],
+    "bw_mbit": [
+      1,
+      3
+    ],
+    "C": [
+      0,
+      6
+    ]
+  },
+  "wall_seconds": 119.6,
+  "cpu_state_end": {
+    "governor": [
+      "performance"
+    ],
+    "scaling_min_khz": [
+      "2000000"
+    ],
+    "scaling_max_khz": [
+      "2000000"
+    ],
+    "no_turbo": "1",
+    "cur_khz": [
+      1808509,
+      2000000,
+      1928294,
+      2000000,
+      1448754,
+      1956363,
+      1999978,
+      2000020
+    ],
+    "max_perf_pct": "100",
+    "target_khz": 2000000
+  }
+}
