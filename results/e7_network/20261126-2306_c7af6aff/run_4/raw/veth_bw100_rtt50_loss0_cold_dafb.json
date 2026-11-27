@@ -1,0 +1,48 @@
+{
+ "mode": "cold",
+ "config": {
+  "mode": "cold",
+  "variant": "dafb",
+  "target": "10.77.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-65_128.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e7_network/20261126-2306_c7af6aff/run_4/raw/veth_bw100_rtt50_loss0_cold_dafb",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 4,
+  "clients": 1,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795727971.201367,
+  "warmup": 5,
+  "measure": 30,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 1000000,
+  "calls_per_token": 1000000,
+  "minter": "",
+  "payload": 128,
+  "resp": 64,
+  "max_metadata_kib": 0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "tcp_total": {
+    "ActiveOpens": 30,
+    "OutSegs": 499,
+    "RetransSegs": 0
+   },
+   "dafb_client_stats": null
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 60,
+ "errors": 0
+}

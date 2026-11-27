@@ -1,0 +1,80 @@
+{
+ "mode": "closed",
+ "config": {
+  "mode": "closed",
+  "variant": "nomit",
+  "target": "127.0.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-65_128.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e6_concurrency/20261126-1650_c7af6aff/run_4/raw/closed_ML-DSA-65_C4_per-client_nomit",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 4,
+  "clients": 4,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795697928.0692,
+  "warmup": 5.0,
+  "measure": 30.0,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 1000000,
+  "calls_per_token": 1000000,
+  "minter": "",
+  "payload": 128,
+  "resp": 64,
+  "max_metadata_kib": 0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "proc": 0,
+   "clients": 1,
+   "cpu_window_s": 4.710000000000001,
+   "tcp_window": {
+    "ActiveOpens": 2,
+    "OutSegs": 156228,
+    "RetransSegs": 0
+   }
+  },
+  {
+   "proc": 1,
+   "clients": 1,
+   "cpu_window_s": 4.72,
+   "tcp_window": {
+    "ActiveOpens": 2,
+    "OutSegs": 156228,
+    "RetransSegs": 0
+   }
+  },
+  {
+   "proc": 2,
+   "clients": 1,
+   "cpu_window_s": 4.609999999999999,
+   "tcp_window": {
+    "ActiveOpens": 2,
+    "OutSegs": 156228,
+    "RetransSegs": 0
+   }
+  },
+  {
+   "proc": 3,
+   "clients": 1,
+   "cpu_window_s": 4.59,
+   "tcp_window": {
+    "ActiveOpens": 2,
+    "OutSegs": 156229,
+    "RetransSegs": 0
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 77888,
+ "errors": 0
+}

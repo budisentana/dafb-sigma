@@ -1,0 +1,33 @@
+{
+ "variant": "nomit",
+ "pid": 149468,
+ "rss_kb": 51320,
+ "cpu_user_s": 28.15,
+ "cpu_sys_s": 8.32,
+ "interceptor": {
+  "verified": 51819,
+  "rejected_token": 0,
+  "issued": 0,
+  "handle_hit": 0,
+  "handle_miss": 0,
+  "missing": 0
+ },
+ "handles": 0,
+ "cache": null,
+ "cache_entries": null,
+ "options": [
+  [
+   "grpc.max_receive_message_length",
+   8388608
+  ],
+  [
+   "grpc.max_send_message_length",
+   8388608
+  ],
+  [
+   "grpc.so_reuseport",
+   0
+  ]
+ ],
+ "time": 1795709239.0383475
+}

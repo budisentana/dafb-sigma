@@ -1,0 +1,37 @@
+{
+ "variant": "cache",
+ "pid": 73420,
+ "rss_kb": 48732,
+ "cpu_user_s": 25.31,
+ "cpu_sys_s": 6.77,
+ "interceptor": {
+  "verified": 104175,
+  "rejected_token": 0,
+  "issued": 0,
+  "handle_hit": 0,
+  "handle_miss": 0,
+  "missing": 0
+ },
+ "handles": 0,
+ "cache": {
+  "hit": 104174,
+  "miss": 1,
+  "rejected": 0
+ },
+ "cache_entries": 1,
+ "options": [
+  [
+   "grpc.max_receive_message_length",
+   8388608
+  ],
+  [
+   "grpc.max_send_message_length",
+   8388608
+  ],
+  [
+   "grpc.so_reuseport",
+   0
+  ]
+ ],
+ "time": 1795695546.0487094
+}

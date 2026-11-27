@@ -1,0 +1,108 @@
+{
+ "mode": "closed",
+ "config": {
+  "mode": "closed",
+  "variant": "dafb",
+  "target": "10.77.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-65_128.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e7_network/20261126-2306_c7af6aff/run_1/raw/veth_bw100_rtt10_loss0_c16_dafb",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 4,
+  "clients": 16,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795710936.131469,
+  "warmup": 5.0,
+  "measure": 20.0,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 1000000,
+  "calls_per_token": 1000000,
+  "minter": "",
+  "payload": 128,
+  "resp": 64,
+  "max_metadata_kib": 0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "proc": 0,
+   "clients": 4,
+   "cpu_window_s": 1.86,
+   "tcp_window": {
+    "ActiveOpens": 0,
+    "OutSegs": 30495,
+    "RetransSegs": 0
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 4,
+    "reference": 9332,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  },
+  {
+   "proc": 1,
+   "clients": 4,
+   "cpu_window_s": 1.8599999999999999,
+   "tcp_window": {
+    "ActiveOpens": 0,
+    "OutSegs": 30495,
+    "RetransSegs": 0
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 4,
+    "reference": 9333,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  },
+  {
+   "proc": 2,
+   "clients": 4,
+   "cpu_window_s": 2.11,
+   "tcp_window": {
+    "ActiveOpens": 0,
+    "OutSegs": 30495,
+    "RetransSegs": 0
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 4,
+    "reference": 9305,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  },
+  {
+   "proc": 3,
+   "clients": 4,
+   "cpu_window_s": 2.0700000000000003,
+   "tcp_window": {
+    "ActiveOpens": 0,
+    "OutSegs": 30496,
+    "RetransSegs": 0
+   },
+   "dafb_client_stats": {
+    "inline": 0,
+    "register": 4,
+    "reference": 9304,
+    "handle_rejected": 0,
+    "no_handle_issued": 0
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 29814,
+ "errors": 0
+}

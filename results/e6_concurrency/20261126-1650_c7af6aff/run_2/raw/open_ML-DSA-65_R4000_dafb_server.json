@@ -1,0 +1,33 @@
+{
+ "variant": "dafb",
+ "pid": 52264,
+ "rss_kb": 50716,
+ "cpu_user_s": 37.72,
+ "cpu_sys_s": 11.31,
+ "interceptor": {
+  "verified": 93,
+  "rejected_token": 0,
+  "issued": 93,
+  "handle_hit": 139907,
+  "handle_miss": 0,
+  "missing": 0
+ },
+ "handles": 93,
+ "cache": null,
+ "cache_entries": null,
+ "options": [
+  [
+   "grpc.max_receive_message_length",
+   8388608
+  ],
+  [
+   "grpc.max_send_message_length",
+   8388608
+  ],
+  [
+   "grpc.so_reuseport",
+   0
+  ]
+ ],
+ "time": 1795688791.9832358
+}

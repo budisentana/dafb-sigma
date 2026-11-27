@@ -1,0 +1,54 @@
+{
+ "mode": "seq",
+ "config": {
+  "mode": "seq",
+  "variant": "cache",
+  "target": "10.77.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-65_128.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e7_network/20261126-2306_c7af6aff/run_2/raw/veth_bw100_rtt0_loss0_warm_cache",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 4,
+  "clients": 1,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795715596.195543,
+  "warmup": 5,
+  "measure": 30,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 1000000,
+  "calls_per_token": 1000000,
+  "minter": "",
+  "payload": 128,
+  "resp": 64,
+  "max_metadata_kib": 0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "first_call_ns": 5307389,
+   "first_call_code": 0,
+   "tcp_measure": {
+    "ActiveOpens": 0,
+    "OutSegs": 804,
+    "RetransSegs": 0
+   },
+   "tcp_total": {
+    "ActiveOpens": 1,
+    "OutSegs": 895,
+    "RetransSegs": 0
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 200,
+ "errors": 0
+}

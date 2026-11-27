@@ -1,0 +1,421 @@
+{
+  "experiment": "e6_concurrency",
+  "git_commit": "c7af6aff627423a2746a182b732209cc501db5a1",
+  "dafb_commit": "b7a0e6b16bb5a165dac4d07d1bb74ef82b6e59a8",
+  "timestamp": "2026-11-26T20:35:32+08:00",
+  "kernel": "7.0.0-44-generic",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i3-12100",
+  "cpu_state": {
+    "governor": [
+      "performance"
+    ],
+    "scaling_min_khz": [
+      "2000000"
+    ],
+    "scaling_max_khz": [
+      "2000000"
+    ],
+    "no_turbo": "1",
+    "cur_khz": [
+      801305,
+      2000000,
+      1881594,
+      2000000,
+      1702653,
+      1222835,
+      2000000,
+      2000000
+    ]
+  },
+  "cpu_target_khz": 2000000,
+  "pinning": {
+    "server": "4,5",
+    "clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "orchestrator": "6,7"
+  },
+  "versions": {
+    "python": "3.14.4",
+    "grpcio": "1.84.1"
+  },
+  "run": 4,
+  "pilot": false,
+  "cpu_fixed": true,
+  "is_root": true,
+  "point_order": [
+    "closed_ML-DSA-65_C128_shared",
+    "closed_ML-DSA-65_C16_per-client",
+    "closed_ML-DSA-87_C1_per-client",
+    "open_ML-DSA-65_R5000",
+    "closed_ML-DSA-65_C32_shared",
+    "open_ML-DSA-65_R3000",
+    "closed_ML-DSA-65_C2_per-client",
+    "open_ML-DSA-65_R4000",
+    "open_ML-DSA-65_R1500",
+    "closed_ML-DSA-65_C128_per-client",
+    "open_ML-DSA-65_R4500",
+    "closed_ML-DSA-65_C4_per-client",
+    "closed_ML-DSA-65_C16_shared",
+    "open_ML-DSA-65_R1000",
+    "open_ML-DSA-65_R2000",
+    "closed_ML-DSA-44_C1_per-client",
+    "closed_ML-DSA-44_C16_shared",
+    "closed_ML-DSA-87_C64_per-client",
+    "closed_ML-DSA-65_C1_shared",
+    "closed_ML-DSA-65_C8_per-client",
+    "closed_ML-DSA-44_C1_shared",
+    "closed_ML-DSA-65_C2_shared",
+    "closed_ML-DSA-65_C32_per-client",
+    "closed_ML-DSA-44_C16_per-client",
+    "closed_ML-DSA-65_C4_shared",
+    "closed_ML-DSA-87_C16_per-client",
+    "open_ML-DSA-65_R500",
+    "closed_ML-DSA-87_C16_shared",
+    "closed_ML-DSA-87_C1_shared",
+    "closed_ML-DSA-65_C1_per-client",
+    "closed_ML-DSA-44_C64_shared",
+    "closed_ML-DSA-44_C64_per-client",
+    "closed_ML-DSA-65_C64_per-client",
+    "closed_ML-DSA-65_C64_shared",
+    "open_ML-DSA-65_R2500",
+    "open_ML-DSA-65_R3500",
+    "closed_ML-DSA-65_C8_shared",
+    "closed_ML-DSA-87_C64_shared"
+  ],
+  "points": [
+    {
+      "name": "closed_ML-DSA-65_C1_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 1,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C1_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 1,
+      "channel": "per-client",
+      "anchor": true
+    },
+    {
+      "name": "closed_ML-DSA-65_C2_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 2,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C2_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 2,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C4_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 4,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C4_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 4,
+      "channel": "per-client",
+      "anchor": true
+    },
+    {
+      "name": "closed_ML-DSA-65_C8_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 8,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C8_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 8,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C16_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 16,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C16_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 16,
+      "channel": "per-client",
+      "anchor": true
+    },
+    {
+      "name": "closed_ML-DSA-65_C32_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 32,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C32_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 32,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C64_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 64,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C64_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 64,
+      "channel": "per-client",
+      "anchor": true
+    },
+    {
+      "name": "closed_ML-DSA-65_C128_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 128,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-65_C128_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-65",
+      "C": 128,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-44_C1_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-44",
+      "C": 1,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-44_C1_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-44",
+      "C": 1,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-44_C16_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-44",
+      "C": 16,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-44_C16_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-44",
+      "C": 16,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-44_C64_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-44",
+      "C": 64,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-44_C64_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-44",
+      "C": 64,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-87_C1_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-87",
+      "C": 1,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-87_C1_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-87",
+      "C": 1,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-87_C16_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-87",
+      "C": 16,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-87_C16_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-87",
+      "C": 16,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-87_C64_shared",
+      "kind": "closed",
+      "scheme": "ML-DSA-87",
+      "C": 64,
+      "channel": "shared",
+      "anchor": false
+    },
+    {
+      "name": "closed_ML-DSA-87_C64_per-client",
+      "kind": "closed",
+      "scheme": "ML-DSA-87",
+      "C": 64,
+      "channel": "per-client",
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R500",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 500,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R1000",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 1000,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R1500",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 1500,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R2000",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 2000,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R2500",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 2500,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R3000",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 3000,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R3500",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 3500,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R4000",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 4000,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R4500",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 4500,
+      "anchor": false
+    },
+    {
+      "name": "open_ML-DSA-65_R5000",
+      "kind": "open",
+      "scheme": "ML-DSA-65",
+      "rate": 5000,
+      "anchor": false
+    }
+  ],
+  "link": "loopback (no netem)",
+  "warmup_s": 5,
+  "measure_s": 30,
+  "slo_p99_us": 10000,
+  "server_workers": 16,
+  "load_procs": 4,
+  "tokensets": {
+    "ML-DSA-44": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-44_128.json",
+    "ML-DSA-65": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-65_128.json",
+    "ML-DSA-87": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-87_128.json"
+  },
+  "wall_seconds": 4514.6,
+  "cpu_state_end": {
+    "governor": [
+      "performance"
+    ],
+    "scaling_min_khz": [
+      "2000000"
+    ],
+    "scaling_max_khz": [
+      "2000000"
+    ],
+    "no_turbo": "1",
+    "cur_khz": [
+      884627,
+      2000000,
+      1390773,
+      2000000,
+      1405190,
+      1944367,
+      2000000,
+      2000000
+    ],
+    "max_perf_pct": "100",
+    "target_khz": 2000000
+  }
+}

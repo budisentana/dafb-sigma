@@ -1,0 +1,50 @@
+{
+ "mode": "closed",
+ "config": {
+  "mode": "closed",
+  "variant": "nomit",
+  "target": "127.0.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/ML-DSA-44_128.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e6_concurrency/20261126-1650_c7af6aff/run_1/raw/closed_ML-DSA-44_C64_shared_nomit",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 1,
+  "clients": 64,
+  "channel": "shared",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795686478.679753,
+  "warmup": 5.0,
+  "measure": 30.0,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 1000000,
+  "calls_per_token": 1000000,
+  "minter": "",
+  "payload": 128,
+  "resp": 64,
+  "max_metadata_kib": 0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "proc": 0,
+   "clients": 64,
+   "cpu_window_s": 13.11,
+   "tcp_window": {
+    "ActiveOpens": 0,
+    "OutSegs": 181008,
+    "RetransSegs": 16
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 79630,
+ "errors": 0
+}
