@@ -12,6 +12,16 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
   Their partial data is in `results/_aborted/` (git-ignored); do not use it.
 - Phases 2–3 not started.
 
+## Update 2026-11-28 (evening): all Phase 2 measurements done
+
+- E8 LHS (60 × 5, factors token_bytes, bw_mbit, payload, rtt_ms, calls_per_token) and real tokens (6 × 5),
+  code 48c0c06, clean. Results committed (e13510b). Analysis: `analysis/e8_final.py`, SUMMARY.md, DESIGN §7.11.
+- User decided: E8 main result = extended crossover model (R² 0.997) + Morris; Sobol only indicative.
+- **Open items for the user:** (1) confirm the DAFB-under-loss hypothesis with TCP counters (small follow-up
+  run, not done); (2) figures for the paper (`figures/`, none yet); (3) push to GitHub (≈ 0.6 GB of raw data);
+  (4) before going public: purge commit 719ee1c's aborted data from history (force push)?
+  (5) direct test of the C-scaling of the saturation factor (not varied in the LHS).
+
 ## Update 2026-11-28: E8 feasibility + Morris done
 
 - Feasibility (5 runs) and Morris (80 points) ran 01:13–03:05, code a283beb, clean. Analysis:

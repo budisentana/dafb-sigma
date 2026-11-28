@@ -1,0 +1,34 @@
+## Real tokens at BASE (100 Mbit/s, RTT 10 ms, payload 1 KiB, C = 4, 100 calls/conn), 5 runs
+         point  token_len  calls_per_token  nomit_ms  nomit_ci  cache_ms  cache_ci  dafb_ms  dafb_ci  B_cache  B_cache_ci  B_none  B_none_ci    dt_us  pred0_us  util
+real_ML-DSA-44       3545              100    11.305     0.004    11.103     0.004   11.077    0.008    1.002       0.001   1.021      0.001   26.647   275.854 0.137
+real_ML-DSA-65       4730              100    11.457     0.004    11.212     0.003   11.067    0.031    1.013       0.003   1.035      0.003  145.212   369.706 0.170
+   real_HYB-65       4826             1000    11.628     0.005    11.217     0.003   11.075    0.018    1.013       0.002   1.050      0.002  141.922   380.739 0.172
+real_ML-DSA-87       6488              100    11.625     0.002    11.361     0.002   11.080    0.010    1.025       0.001   1.049      0.001  281.614   508.939 0.217
+ real_SLH-128s      10803             1000    12.772     0.039    11.715     0.006   11.077    0.025    1.058       0.002   1.153      0.005  638.532   858.421 0.328
+ real_SLH-128f      23112             1000    15.773     0.041    12.928     0.012   11.086    0.024    1.166       0.002   1.423      0.007 1842.694  1842.156 0.602
+
+## Crossover model on LHS reference-path points (n = 43; inline n = 17)
+JISA form, m = 1, all                n=43  slope 4.007  delta    3603 us  R2 0.9649
+extended, m = C if saturated, all    n=43  slope 1.016  delta     454 us  R2 0.9971
+extended, unsaturated                n=32  slope 1.006  delta     116 us  R2 0.9403
+extended, saturated                  n=11  slope 1.028  delta    1981 us  R2 0.9967
+unsaturated, slope fixed at 1: delta median 47 us, IQR [-100.  261.]
+payload > 150 KB and RTT >= 40 ms (n = 10): 95% CI half-width of dt median 3257 us, max 9341 us (TCP noise; median predicted token effect there 169 us)
+inline points (token <= 3516 B, DAFB verifies every call): dt median -312 us, B_cache median 0.995
+
+## GP surrogate (indicative only; decision 2026-11-28)
+lBc_mean plain             LOO R2 = 0.555
+lBc_mean physics features  LOO R2 = 0.666
+lBn_mean plain             LOO R2 = 0.264
+lBn_mean physics features  LOO R2 = 0.423
+response          factor    S1  S1_ci    ST  ST_ci  loo_r2
+lBc_mean     token_bytes 0.149  0.020 0.470  0.029   0.666
+lBc_mean         bw_mbit 0.106  0.022 0.466  0.033   0.666
+lBc_mean         payload 0.069  0.024 0.454  0.031   0.666
+lBc_mean          rtt_ms 0.109  0.019 0.289  0.018   0.666
+lBc_mean calls_per_token 0.030  0.009 0.090  0.005   0.666
+lBn_mean     token_bytes 0.139  0.018 0.370  0.022   0.423
+lBn_mean         bw_mbit 0.083  0.019 0.369  0.025   0.423
+lBn_mean         payload 0.043  0.018 0.405  0.029   0.423
+lBn_mean          rtt_ms 0.247  0.031 0.600  0.028   0.423
+lBn_mean calls_per_token 0.005  0.003 0.008  0.000   0.423

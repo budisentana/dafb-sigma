@@ -107,3 +107,54 @@ Code a283beb, 28 Nov 01:23–03:05; 0 errors, 0 throttling, peak 74 °C. Respons
   exceeded ~9k connections; points with ≤ 9k show no effect. Ranking without its trajectory is unchanged
   (bandwidth 0.81, token 0.48, payload 0.38, RTT 0.13). Fix: `net.drain_time_wait` before every E8 variant
   (rows record `time_wait_drain_s`, `time_wait_at_start`).
+
+## E8 — LHS (60 points × 5 runs) and real tokens (6 × 5 runs)
+
+Code 48c0c06, 28 Nov 06:53–14:00; 0 errors, 0 throttling, CPU fixed. LHS factors (user-confirmed):
+token size, bandwidth, payload, RTT, calls per token; C = 4 and 100 calls/connection fixed.
+Analysis: `analysis/e8_final.py` → `analysis/out/e8_final.txt`. **Method decision (user, 28 Nov):** the main E8
+result is the crossover model below plus the Morris ranking; GP-surrogate Sobol indices only as indicative
+(supplement), because no surrogate reached LOO R² ≥ 0.9 (best 0.67 for B_cache, 0.42 for B_none).
+
+**Real tokens at BASE** (100 Mbit/s, RTT 10 ms, 1 KiB payload, C = 4): DAFB latency is flat
+(11.07–11.09 ms) for every token; cache and NoMit grow with size.
+
+| token | chars | B_cache | B_none |
+|---|---|---|---|
+| ML-DSA-44 | 3,545 | 1.002 ± 0.001 | 1.021 ± 0.001 |
+| ML-DSA-65 | 4,730 | 1.013 ± 0.003 | 1.035 ± 0.003 |
+| ML-DSA-65 + Ed25519 | 4,826 | 1.013 ± 0.002 | 1.050 ± 0.002 |
+| ML-DSA-87 | 6,488 | 1.025 ± 0.001 | 1.049 ± 0.001 |
+| SLH-DSA-128s | 10,803 | 1.058 ± 0.002 | 1.153 ± 0.005 |
+| SLH-DSA-128f | 23,112 | 1.166 ± 0.002 | 1.423 ± 0.007 |
+
+**Crossover model.** JISA's model dt = 8·dB/R − δ (cited, not re-claimed), extended here with the share of
+calls that use the handle and a **queueing factor**:
+
+  dt = m · 8 · (L − 62) / R · (1 − 1/k) − δ,  m = C if the link is saturated, else 1
+
+(dt = mean cache − mean DAFB in µs, L = token chars, R = Mbit/s, k = calls per token; saturated = cache
+variant's request-direction utilisation ≥ 0.9). On the 43 LHS points that use DAFB's reference path:
+
+| fit | n | slope | δ | R² |
+|---|---|---|---|---|
+| JISA form (m = 1) | 43 | 4.01 | 3.6 ms | 0.965 |
+| **extended (m = C when saturated)** | 43 | **1.02** | 0.45 ms | **0.997** |
+| extended, unsaturated only | 32 | 1.01 | 0.12 ms (median 47 µs, IQR −100…261) | 0.940 |
+| extended, saturated only | 11 | 1.03 | 2.0 ms (≈ 1–10 % of those gains) | 0.997 |
+
+- **New: under link saturation the gain multiplies by the number of concurrent clients** (measured ratio
+  ≈ 4.0–4.2 = C at utilisation ≥ 0.95; ≈ 1 below 0.9; 1.9–3.0 in between). Each call queues behind the other
+  clients' requests, so DAFB saves C tokens' transmission per call. Only C = 4 was varied here (C fixed in the
+  LHS); the C-scaling is consistent with E7 (C = 16, 10 Mbit/s: 15× throughput) but not tested directly.
+- **Break-even vs cache** (unsaturated): DAFB wins when 8·(L − 62)/R·(1 − 1/k) > δ ≈ 0.05–0.25 ms.
+  E.g. ML-DSA-65 (4.7 KB) breaks even at ≈ 150–750 Mbit/s; at 1 Gbit/s only SLH-DSA-size tokens gain unless
+  the link is saturated. At BASE the model over-predicts small PQ tokens by ~0.1–0.25 ms (δ at BASE ≈ 0.23 ms;
+  ML-DSA-65: predicted 370 µs, measured 145 µs) and is exact for SLH-DSA-128f (1,842 vs 1,842 µs).
+- **Tokens ≤ 3,516 B stay inline** (adaptive policy): DAFB then verifies every call like NoMit, so cache is
+  faster by the verification cost (median 312 µs; B_cache median 0.995, min 0.946).
+- **Noise region:** payload > 150 KB with RTT ≥ 40 ms has run-to-run 95 % CIs of 1.5–9 ms (TCP dynamics),
+  far above the token effect there (median 0.17 ms); e.g. lhs_042 (−2.3 ± 5.5 ms), lhs_055 (−4.0 ± 3.8 ms).
+- **Indicative Sobol** (GP with physics features, LOO R² 0.67, log B_cache): total-order ST token 0.47,
+  bandwidth 0.47, payload 0.45, RTT 0.29, calls per token 0.09; ST ≫ S1 for all (interactions), consistent
+  with Morris. Not to be reported as a main result.
