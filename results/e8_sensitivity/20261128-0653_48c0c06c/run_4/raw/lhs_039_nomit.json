@@ -1,0 +1,84 @@
+{
+ "mode": "mixed",
+ "config": {
+  "mode": "mixed",
+  "variant": "nomit",
+  "target": "10.77.0.1:50200",
+  "tokenset": "/home/budi/projects/dafb-sigma/keys/tokensets/SYN-1536_minterpub.json",
+  "out": "/home/budi/projects/dafb-sigma/results/e8_sensitivity/20261128-0653_48c0c06c/run_4/raw/lhs_039_nomit",
+  "cpus": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "procs": 4,
+  "clients": 4,
+  "channel": "per-client",
+  "rate": 1000,
+  "pool": 64,
+  "t0": 1795837885.261103,
+  "warmup": 2.0,
+  "measure": 20.0,
+  "warmup_calls": 20,
+  "calls": 200,
+  "n": 30,
+  "cold_gap": 0.05,
+  "calls_per_conn": 100,
+  "calls_per_token": 5,
+  "minter": "/home/budi/projects/dafb-sigma/keys/tokensets/SYN-1536_minter.json",
+  "payload": 185,
+  "resp": 64,
+  "max_metadata_kib": 128.0,
+  "max_message_mib": 8
+ },
+ "workers": [
+  {
+   "proc": 0,
+   "clients": 1,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 0.38,
+   "tcp_window": {
+    "ActiveOpens": 40,
+    "OutSegs": 9403,
+    "RetransSegs": 0
+   }
+  },
+  {
+   "proc": 1,
+   "clients": 1,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 0.4000000000000001,
+   "tcp_window": {
+    "ActiveOpens": 40,
+    "OutSegs": 9403,
+    "RetransSegs": 0
+   }
+  },
+  {
+   "proc": 2,
+   "clients": 1,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 0.39000000000000007,
+   "tcp_window": {
+    "ActiveOpens": 40,
+    "OutSegs": 9403,
+    "RetransSegs": 0
+   }
+  },
+  {
+   "proc": 3,
+   "clients": 1,
+   "clients_out_of_tokens": 0,
+   "cpu_window_s": 0.4000000000000001,
+   "tcp_window": {
+    "ActiveOpens": 40,
+    "OutSegs": 9403,
+    "RetransSegs": 0
+   }
+  }
+ ],
+ "worker_exitcodes_nonzero": [],
+ "calls": 4165,
+ "errors": 0
+}

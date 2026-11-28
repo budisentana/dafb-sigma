@@ -1,0 +1,199 @@
+{
+  "experiment": "e8_sensitivity",
+  "git_commit": "48c0c06cd4822298d8831dd1a45ecc073aeb103b",
+  "dafb_commit": "b7a0e6b16bb5a165dac4d07d1bb74ef82b6e59a8",
+  "timestamp": "2026-11-28T13:43:03+08:00",
+  "kernel": "7.0.0-44-generic",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i3-12100",
+  "cpu_state": {
+    "governor": [
+      "performance"
+    ],
+    "scaling_min_khz": [
+      "2000000"
+    ],
+    "scaling_max_khz": [
+      "2000000"
+    ],
+    "no_turbo": "1",
+    "cur_khz": [
+      1571514,
+      2000000,
+      800527,
+      2000000,
+      2000000,
+      1987888,
+      2000000,
+      2000000
+    ]
+  },
+  "cpu_target_khz": 2000000,
+  "pinning": {
+    "server": "4,5",
+    "clients": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "orchestrator": "6,7"
+  },
+  "versions": {
+    "python": "3.14.4",
+    "grpcio": "1.84.1"
+  },
+  "run": 5,
+  "pilot": false,
+  "cpu_fixed": true,
+  "is_root": true,
+  "point_order": [
+    "real_ML-DSA-44",
+    "real_ML-DSA-65",
+    "real_ML-DSA-87",
+    "real_SLH-128f",
+    "real_SLH-128s",
+    "real_HYB-65"
+  ],
+  "points": [
+    {
+      "token_bytes": 3545,
+      "payload": 1024,
+      "calls_per_conn": 100,
+      "calls_per_token": 100,
+      "rtt_ms": 10,
+      "bw_mbit": 100,
+      "C": 4,
+      "name": "real_ML-DSA-44",
+      "design": "real",
+      "token": "ML-DSA-44"
+    },
+    {
+      "token_bytes": 4730,
+      "payload": 1024,
+      "calls_per_conn": 100,
+      "calls_per_token": 100,
+      "rtt_ms": 10,
+      "bw_mbit": 100,
+      "C": 4,
+      "name": "real_ML-DSA-65",
+      "design": "real",
+      "token": "ML-DSA-65"
+    },
+    {
+      "token_bytes": 6488,
+      "payload": 1024,
+      "calls_per_conn": 100,
+      "calls_per_token": 100,
+      "rtt_ms": 10,
+      "bw_mbit": 100,
+      "C": 4,
+      "name": "real_ML-DSA-87",
+      "design": "real",
+      "token": "ML-DSA-87"
+    },
+    {
+      "token_bytes": 4826,
+      "payload": 1024,
+      "calls_per_conn": 100,
+      "calls_per_token": 1000,
+      "rtt_ms": 10,
+      "bw_mbit": 100,
+      "C": 4,
+      "name": "real_HYB-65",
+      "design": "real",
+      "token": "HYB-65"
+    },
+    {
+      "token_bytes": 23112,
+      "payload": 1024,
+      "calls_per_conn": 100,
+      "calls_per_token": 1000,
+      "rtt_ms": 10,
+      "bw_mbit": 100,
+      "C": 4,
+      "name": "real_SLH-128f",
+      "design": "real",
+      "token": "SLH-128f"
+    },
+    {
+      "token_bytes": 10803,
+      "payload": 1024,
+      "calls_per_conn": 100,
+      "calls_per_token": 1000,
+      "rtt_ms": 10,
+      "bw_mbit": 100,
+      "C": 4,
+      "name": "real_SLH-128s",
+      "design": "real",
+      "token": "SLH-128s"
+    }
+  ],
+  "design": "real",
+  "warmup_s": 2,
+  "measure_s": 20,
+  "max_metadata_kib": 128,
+  "base": {
+    "token_bytes": 8192,
+    "payload": 1024,
+    "calls_per_conn": 100,
+    "calls_per_token": 100,
+    "rtt_ms": 10,
+    "bw_mbit": 100,
+    "C": 4
+  },
+  "factor_bounds": {
+    "token_bytes": [
+      10,
+      16
+    ],
+    "payload": [
+      7,
+      20
+    ],
+    "calls_per_conn": [
+      0,
+      3
+    ],
+    "calls_per_token": [
+      0,
+      3
+    ],
+    "rtt_ms": [
+      0,
+      100
+    ],
+    "bw_mbit": [
+      1,
+      3
+    ],
+    "C": [
+      0,
+      6
+    ]
+  },
+  "wall_seconds": 451.4,
+  "cpu_state_end": {
+    "governor": [
+      "performance"
+    ],
+    "scaling_min_khz": [
+      "2000000"
+    ],
+    "scaling_max_khz": [
+      "2000000"
+    ],
+    "no_turbo": "1",
+    "cur_khz": [
+      1597427,
+      2000000,
+      1404153,
+      1621070,
+      2000000,
+      926002,
+      2000000,
+      1798738
+    ],
+    "max_perf_pct": "100",
+    "target_khz": 2000000
+  }
+}
