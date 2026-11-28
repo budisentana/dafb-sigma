@@ -1,6 +1,6 @@
 # DESIGN — E6–E8 (Sigma paper: DAFB operating envelope)
 
-Status: **Phase 2 measurements complete 2026-11-28** (E6, E7, E8 all at 2.0 GHz). Framing agreed 2026-11-26 (see §0).
+Status: **Experiments finished 2026-11-28** (E6, E7, E8 all at 2.0 GHz; no follow-up runs). Next: figures and paper. Framing agreed 2026-11-26 (see §0).
 DAFB source: dafb-grpc-interceptor @ b7a0e6b (vendored unchanged).
 
 ## 0. Overlap with the JISA paper (read this first)

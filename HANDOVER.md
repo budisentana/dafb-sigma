@@ -12,6 +12,12 @@ The original brief (phases 0–3) was pasted by the user in the first session; i
   Their partial data is in `results/_aborted/` (git-ignored); do not use it.
 - Phases 2–3 not started.
 
+## Update 2026-11-28 (final): experiments finished, pushed
+
+User declared the experiments finished. No further runs are planned; the open items below were NOT done
+(the DAFB-under-loss mechanism stays a stated hypothesis; the C-scaling of the saturation factor is untested
+beyond C = 4). Next phase (when the user asks): figures and paper text from `analysis/SUMMARY.md`.
+
 ## Update 2026-11-28 (evening): all Phase 2 measurements done
 
 - E8 LHS (60 × 5, factors token_bytes, bw_mbit, payload, rtt_ms, calls_per_token) and real tokens (6 × 5),
